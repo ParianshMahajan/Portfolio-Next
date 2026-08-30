@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Surfaces ───────────────────────────── */
+  --color-void: #060709;
+  --color-ink: #08090b;
+  --color-slab: #0c0e11;
+  --color-raise: #121419;
+  --color-edge: #1c1f26;
+
+  /* ── Type ───────────────────────────────── */
+  --color-bone: #f2f0ec;
+  --color-ash: #9a9ca4;
+  --color-dim: #62656d;
+
+  /* ── Signal ─────────────────────────────── */
+  --color-signal: #ff4d1f;
+  --color-signal-soft: #ff7a4d;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: color-mix(in oklab, var(--color-bone) 8%, transparent);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: auto;
+    background-color: var(--color-void);
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv01";
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-signal);
+    color: var(--color-void);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Native scrollbar — thin, on-brand */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-void);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #22252c;
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-signal);
+  }
+
+  /* Hide the OS cursor only when our custom one is live (fine pointers) */
+  html[data-cursor="custom"],
+  html[data-cursor="custom"] * {
+    cursor: none !important;
+  }
+}
+
+@layer utilities {
+  .u-container {
+    width: 100%;
+    max-width: 96rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .u-container {
+      padding-inline: 2.5rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .u-container {
+      padding-inline: 4rem;
+    }
+  }
+
+  .u-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.88;
+  }
+
+  .u-mono {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .u-hairline {
+    border-top: 1px solid color-mix(in oklab, var(--color-bone) 9%, transparent);
+  }
+
+  .u-balance {
+    text-wrap: balance;
+  }
+
+  .u-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Fluid clamp helpers used by the oversized editorial type */
+  .u-fluid-hero {
+    font-size: clamp(3.1rem, 11.8vw, 13rem);
+  }
+  .u-fluid-section {
+    font-size: clamp(2.4rem, 7.2vw, 7rem);
+  }
+  .u-fluid-lead {
+    font-size: clamp(1.15rem, 2.1vw, 1.9rem);
+  }
+
+  .u-mask-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .u-grid-lines {
+    background-image: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--color-bone) 5%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 25% 100%;
+  }
+
+  .u-edge-fade {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  .u-noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .u-link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.45s var(--ease-out-expo);
+  }
+  .u-link-underline:hover,
+  .u-link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Marquee — CSS driven so it never blocks the main thread */
+@keyframes u-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.u-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: u-marquee var(--marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+.u-marquee-track[data-direction="right"] {
+  animation-direction: reverse;
+}
+.u-marquee:hover .u-marquee-track[data-pause="true"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-marquee-track {
+    animation: none !important;
+  }
+  html[data-cursor="custom"],
+  html[data-cursor="custom"] * {
+    cursor: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
