@@ -125,11 +125,11 @@ export const experience: Experience[] = [
     href: "https://www.ccstiet.com/",
     hrefLabel: "ccstiet.com",
     summary:
-      "Three years through the ranks, from Executive Member to Core to Joint Secretary, running the technical infrastructure for a 5,000 strong community.",
+      "Three years through the ranks, from Executive Member to Core to Joint Secretary, running the technical infrastructure for a 5,000+ strong community.",
     bullets: [
-      "Directed a 130 member technical society with a 5,000+ community, mentoring 1,000+ students via DSA workshops, contests and hackathons.",
+      "Directed the technical society behind a 5,000+ student community, mentoring 1,000+ students via DSA workshops, contests and hackathons.",
       "Deployed 15+ web platforms on AWS using Nginx and Docker.",
-      "Organised HackTU 6.0, North India's biggest hackathon, in collaboration with MLH for 3,500+ participants from 28 colleges, running technical infrastructure, online judging and integrations that supported 5,000+ registrations.",
+      "Organised HackTU 6.0, North India's biggest hackathon, in collaboration with MLH for 3,500+ participants from 28 colleges, running technical infrastructure, online judging and integrations that supported 7,000+ registrations.",
     ],
     stack: ["AWS", "Nginx", "Docker", "Next.js", "Node.js"],
   },
@@ -483,6 +483,7 @@ export const projects: Project[] = [
       "**Mail worker**: polls the outbox every few seconds, retries on **capped exponential backoff**, ships structured **pino** logs as its own Docker service.",
       "**Access control**: 600 wristband passes minted in **Python** across two tiers, rendered at high error correction so the festival logo can sit in the centre, each code tracking its tier, redemption count and per day scan state.",
       "Built and run across **three editions**, up through the organising structure: **core in 2023**, **executive committee in 2024**, **executive board in 2025**.",
+      "The festival it carries: **50+ events** a tenure, **15+ technical**, **15,000+ participants** from **20+ colleges**, a **1,000+ member** organising team and **200+ sponsorships**.",
     ],
     metrics: [
       { value: "4 in 1", label: "settled per payment" },
@@ -1166,13 +1167,14 @@ export const community: CommunityEntry[] = [
   {
     title: "Joint Secretary",
     org: "Creative Computing Society",
-    period: "2024 to 2025",
+    period: "2022 to 2025",
     points: [
-      "Directed a 130 member technical society serving a 5,000+ community.",
+      "Three years through the ranks to Joint Secretary, directing the society behind a 5,000+ student community.",
       "Mentored 1,000+ students through DSA workshops, contests and hackathons.",
+      "Shipped the flagship events, Raptus, Mirage and Syrinx, and the platforms behind them from auth to leaderboards.",
       "Deployed and maintained 15+ web platforms on AWS with Nginx and Docker.",
     ],
-    stat: { value: "130", label: "member society" },
+    stat: { value: "5,000+", label: "community served" },
     href: "https://www.ccstiet.com/",
   },
   {
@@ -1181,33 +1183,23 @@ export const community: CommunityEntry[] = [
     period: "2024",
     points: [
       "Ran North India's biggest hackathon end to end, sponsored by Major League Hacking.",
-      "5,000+ registrations processed, 3,500+ participants from 28 colleges.",
+      "7,000+ registrations processed, 3,500+ participants from 28 colleges.",
       "Owned technical infrastructure, the online judging platform and the integrations between them, all on AWS behind Nginx with Docker.",
     ],
-    stat: { value: "5,000+", label: "registrations handled" },
+    stat: { value: "7,000+", label: "registrations handled" },
     href: "https://hacktu.ccstiet.com/",
-  },
-  {
-    title: "Events and Platforms",
-    org: "Creative Computing Society",
-    period: "2022 to 2025",
-    points: [
-      "Shipped the society's flagship events: Raptus, Mirage and Syrinx.",
-      "Ran competitive programming contests, workshops and recruitment drives.",
-      "Built the internal platforms behind all of it, from auth to leaderboards.",
-    ],
-    stat: { value: "3 yrs", label: "through the ranks" },
   },
   {
     title: "Core to Executive Board",
     org: "Saturnalia, Thapar's techno-cultural festival",
     period: "2023 to 2025",
     points: [
-      "Three editions of the university's annual techno-cultural festival, up through every tier of the organising structure.",
-      "Core member in 2023, executive committee in 2024, executive board in 2025.",
+      "Core in 2023, executive committee in 2024, executive board in 2025, up every tier of the organising structure.",
+      "50+ events a tenure, 15+ of them technical, drawing 15,000+ participants from 20+ colleges.",
+      "Coordinated a 1,000+ member organising team and 200+ sponsorship partnerships.",
       "Owned the platform behind registrations, payments, accommodation and merch alongside the organising role.",
     ],
-    stat: { value: "3", label: "editions, core to board" },
+    stat: { value: "15,000+", label: "participants" },
   },
   {
     title: "Internal AI Meetups",
