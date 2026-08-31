@@ -16,45 +16,45 @@ const details = [
 
 export function Contact() {
   return (
-    <section id="contact" className="relative scroll-mt-20 pt-16 pb-10 md:pt-24">
+    <section id="contact" className="relative scroll-mt-20 pt-14 pb-10 md:pt-24">
       <div className="u-container">
         <SectionHeader num="08" label="Contact" title="Say hello." />
 
-        <div className="mt-14 md:mt-20">
+        <div className="mt-10 md:mt-20">
           <SplitText
             as="p"
             text={"Got something that needs to\nscale, ship, or survive a\nMonday morning? Let's talk."}
             by="word"
             stagger={0.035}
-            className="u-display text-[clamp(1.7rem,4.4vw,3.6rem)] text-bone"
+            className="u-display u-fluid-statement text-bone"
           />
         </div>
 
         {/* The primary call — a full-width row that floods with the accent on hover */}
-        <Reveal className="mt-14 md:mt-20">
+        <Reveal className="mt-10 md:mt-20">
           <Magnetic strength={0.08}>
             <a
               href={`mailto:${profile.email}`}
               data-cursor="hover"
-              className="group relative flex items-center justify-between gap-6 overflow-hidden rounded-2xl border border-edge px-6 py-8 md:px-10 md:py-12"
+              className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl border border-edge px-5 py-6 sm:px-6 sm:py-8 md:px-10 md:py-12"
             >
               <span
                 aria-hidden
                 className="absolute inset-0 origin-bottom scale-y-0 bg-signal transition-transform duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
               />
               <span className="relative z-10 grid overflow-hidden">
-                <span className="u-display col-start-1 row-start-1 text-[clamp(1.15rem,3.4vw,2.6rem)] whitespace-nowrap text-bone transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-[110%]">
+                <span className="u-display col-start-1 row-start-1 text-[clamp(1.05rem,3.6vw,2.6rem)] whitespace-nowrap text-bone transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-[110%]">
                   {profile.email}
                 </span>
                 <span
                   aria-hidden
-                  className="u-display col-start-1 row-start-1 translate-y-[110%] text-[clamp(1.15rem,3.4vw,2.6rem)] whitespace-nowrap text-void transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0"
+                  className="u-display col-start-1 row-start-1 translate-y-[110%] text-[clamp(1.05rem,3.6vw,2.6rem)] whitespace-nowrap text-void transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0"
                 >
                   Write to me
                 </span>
               </span>
-              <span className="relative z-10 grid h-12 w-12 shrink-0 place-items-center rounded-full border border-edge text-bone transition-colors duration-500 group-hover:border-void group-hover:bg-void group-hover:text-signal md:h-16 md:w-16">
-                <ArrowUpRight className="h-5 w-5 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 md:h-6 md:w-6" strokeWidth={1.5} />
+              <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-edge text-bone transition-colors duration-500 group-hover:border-void group-hover:bg-void group-hover:text-signal sm:h-12 sm:w-12 md:h-16 md:w-16">
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-5 sm:w-5 md:h-6 md:w-6" strokeWidth={1.5} />
               </span>
             </a>
           </Magnetic>

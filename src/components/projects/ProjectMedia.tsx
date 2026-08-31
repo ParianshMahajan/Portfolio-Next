@@ -11,13 +11,13 @@ export function ProjectMedia({
   sizes,
   priority,
   className,
-  artScale = 1,
+  artClass,
 }: {
   project: Project;
   sizes: string;
   priority?: boolean;
   className?: string;
-  artScale?: number;
+  artClass?: string;
 }) {
   if (project.image) {
     return (
@@ -31,5 +31,5 @@ export function ProjectMedia({
       />
     );
   }
-  return <ProjectVisual id={project.id} scale={artScale} />;
+  return <ProjectVisual id={project.id} className={artClass} />;
 }

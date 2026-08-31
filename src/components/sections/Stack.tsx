@@ -25,7 +25,7 @@ export function Stack() {
   const rowB = marqueeIcons.filter((_, i) => i % 2 === 1);
 
   return (
-    <section id="stack" className="relative scroll-mt-20 py-16 md:py-24">
+    <section id="stack" className="relative scroll-mt-20 py-14 md:py-24">
       <div className="u-container">
         <SectionHeader
           num="05"

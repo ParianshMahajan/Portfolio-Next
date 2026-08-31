@@ -169,8 +169,15 @@ export type AvailabilityState =
 
 export type Availability = { state: AvailabilityState; note: string };
 
+/**
+ * Case studies get a full page. Everything else is listed for completeness
+ * without a page of its own: a thin page reads worse than an honest one-liner.
+ */
+export type ProjectTier = "case-study" | "also";
+
 export type Project = {
   id: string;
+  tier: ProjectTier;
   name: string;
   subtitle: string;
   year: string;
@@ -195,6 +202,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "naws-migration",
+    tier: "case-study",
     name: "Greenfield AWS Migration",
     subtitle: "Tier 2 payments service, rebuilt on native AWS",
     year: "2026",
@@ -230,6 +238,7 @@ export const projects: Project[] = [
   },
   {
     id: "plotpatrol",
+    tier: "case-study",
     name: "PlotPatrol",
     subtitle: "Catching construction that drifts from its approved plan",
     year: "2024",
@@ -261,9 +270,11 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "TensorFlow", "Keras", "OpenCV", "Google Earth Engine", "Sentinel 2", "LiDAR"],
     featured: 2,
+    image: "/projects/plotpatrol.png",
   },
   {
     id: "hosmas",
+    tier: "case-study",
     name: "HOSMAS",
     subtitle: "Hostel management for an entire campus",
     year: "2025",
@@ -294,13 +305,14 @@ export const projects: Project[] = [
       { value: "4", label: "role dashboards" },
     ],
     stack: ["Next.js", "Go", "PostgreSQL", "Redis", "Docker", "Kubernetes", "Three.js"],
+    featured: 3,
     image: "/projects/hosmas.png",
     href: "https://hosmas.ccstiet.com/",
     hrefLabel: "hosmas.ccstiet.com",
-    featured: 3,
   },
   {
     id: "dsai",
+    tier: "case-study",
     name: "DSAI Portal",
     subtitle: "Research collaboration for a joint Centre of Excellence",
     year: "2025",
@@ -331,13 +343,14 @@ export const projects: Project[] = [
       { value: "6", label: "roles, 3 dashboards" },
     ],
     stack: ["Next.js", "Go", "MongoDB", "Groq", "LLM", "ISR"],
+    featured: 5,
     image: "/projects/dsai.png",
     href: "https://dsai.thapar.edu/",
     hrefLabel: "dsai.thapar.edu",
-    featured: 4,
   },
   {
     id: "budbak",
+    tier: "case-study",
     name: "Budbak",
     subtitle: "Context manager for AI assistants",
     year: "2026",
@@ -367,10 +380,10 @@ export const projects: Project[] = [
       { value: "8+", label: "teammates adopted" },
     ],
     stack: ["Electron", "TypeScript", "SQLite", "LLM APIs"],
-    featured: 5,
   },
   {
     id: "society-permissions",
+    tier: "case-study",
     name: "Society Permissions",
     subtitle: "Campus approvals platform",
     year: "2024",
@@ -406,6 +419,7 @@ export const projects: Project[] = [
   },
   {
     id: "sitesync",
+    tier: "case-study",
     name: "SiteSync",
     subtitle: "Deployment automation on your own VM",
     year: "2024",
@@ -442,69 +456,46 @@ export const projects: Project[] = [
   },
   {
     id: "saturnalia-platform",
+    tier: "case-study",
     name: "Saturnalia Platform",
-    subtitle: "Festival backend carrying registrations, orders and payments",
+    subtitle: "The full stack behind a 50-year-old festival",
     year: "2025",
     category: "platform",
     org: "Saturnalia, Thapar's techno-cultural fest · three editions",
-    blurb:
-      "The API behind the campus festival: registrations, teams, events, merch orders and payments, with one transaction often settling four different things at once.",
-    architecture: [
-      "**Express** in **TypeScript** on the **Bun** runtime, with **PostgreSQL** behind it.",
-      "Transactional mail is written into an **outbox collection** that a separate worker drains, so a mail provider going down never blocks a payment.",
-      "**Cloudflare R2** for uploads, **Easebuzz** for payments.",
-      "Payment reconciliation is **idempotent by construction**, so a replayed webhook can never double settle an order.",
-      "One transaction can resolve a registration, an accommodation slot, a food pass and a merch order at the same time.",
-      "**Eight tiered LRU caches** in front of the hottest read paths.",
-      "Dual deployment targets: **Kubernetes** for the festival window, Compose for everything else.",
-    ],
-    highlights: [
-      "Carries the whole festival's registration and commerce load in a single window.",
-      "Webhook replay and retry handled safely rather than reconciled by hand afterwards.",
-      "Cache tiers keep the catalogue and event listings off the database under peak traffic.",
-    ],
     availability: {
       state: "seasonal",
-      note: "Saturnalia is Thapar's techno-cultural fest. The stack is only stood up for the fest window each year.",
+      note: "Saturnalia is Thapar's techno-cultural fest. The stack is stood up for the fest window each year and stands down after it.",
     },
-    metrics: [
-      { value: "8", label: "tiered caches" },
-      { value: "4 in 1", label: "settlement per payment" },
-    ],
-    stack: ["TypeScript", "Express", "Bun", "PostgreSQL", "Kubernetes", "Docker"],
-  },
-  {
-    id: "saturnalia-admin",
-    name: "Saturnalia Admin Console",
-    subtitle: "Back office for running a festival live",
-    year: "2025",
-    category: "platform",
-    org: "Saturnalia · three editions",
     blurb:
-      "Twenty routes of operational control over the festival: events, registrations, transactions, coupons, merch, accommodation and bulk comms.",
+      "Registrations, teams, merch, accommodation and payments for the whole festival, where one transaction routinely settles four different things at once.",
     architecture: [
-      "**React 19** on **Vite**, sitting over the **Firebase** backed platform.",
-      "**Twenty routes** covering the full operational surface, built for people running an event live rather than reading it afterwards.",
-      "Venue placement happens on **Google Maps** rather than by typing coordinates.",
-      "CSV export with a field picker on every dataset, so ops pull exactly the columns they need.",
+      "**Express** in **TypeScript** on the **Bun** runtime over **PostgreSQL**, deployed to **Kubernetes** for the fest window and Compose the rest of the year.",
+      "Payment reconciliation is **idempotent by construction**, so a replayed **Easebuzz** webhook can never double settle, and a polling path rescues the orders whose callback never lands.",
+      "One payment resolves a registration, an accommodation slot, a food pass and a merch order together, which is why the settlement has to be atomic rather than four separate writes.",
+      "**Eight tiered LRU caches** sit in front of the hottest read paths, tiered by how volatile the data actually is.",
+      "Mail is never sent inline. The API writes to an **outbox collection** that a separate worker drains, so a mail provider outage delays a confirmation instead of failing a payment.",
+      "**Cloudflare R2** for uploads, with a **React 19 + Vite** operations console over the top.",
     ],
     highlights: [
-      "Seven operational domains managed from one console.",
-      "Bulk communication tooling wired directly into the same registration data.",
-      "Coupon and discount management separated from the catalogue.",
+      "**Admin console**: twenty routes covering events, registrations, transactions, coupons, merch, accommodation and bulk comms, with map based venue placement and CSV export behind a field picker.",
+      "**Mail worker**: polls the outbox every few seconds, retries on **capped exponential backoff**, ships structured **pino** logs as its own Docker service.",
+      "**Access control**: 600 wristband passes minted in **Python** across two tiers, rendered at high error correction so the festival logo can sit in the centre, each code tracking its tier, redemption count and per day scan state.",
+      "Built and run across **three editions**, as Executive Member and then on the core committee.",
     ],
-    availability: {
-      state: "seasonal",
-      note: "Runs alongside the platform, live only while the fest is on.",
-    },
     metrics: [
+      { value: "4 in 1", label: "settled per payment" },
       { value: "20", label: "operational routes" },
-      { value: "7", label: "domains managed" },
+      { value: "600", label: "passes minted" },
     ],
-    stack: ["React 19", "Vite", "Firebase", "Google Maps", "TypeScript"],
+    stack: [
+      "TypeScript", "Express", "Bun", "PostgreSQL", "Kubernetes", "Docker",
+      "React 19", "Vite", "Firebase", "Easebuzz", "Cloudflare R2", "Python",
+    ],
+    image: "/projects/saturnalia.png",
   },
   {
     id: "ccs-auth",
+    tier: "case-study",
     name: "CCS Auth",
     subtitle: "Single sign on for every society portal",
     year: "2025",
@@ -536,6 +527,7 @@ export const projects: Project[] = [
   },
   {
     id: "raptus",
+    tier: "case-study",
     name: "Raptus",
     subtitle: "3D escape room capture the flag",
     year: "2024",
@@ -569,6 +561,7 @@ export const projects: Project[] = [
   },
   {
     id: "mirage",
+    tier: "also",
     name: "Mirage",
     subtitle: "Campus wide AR treasure hunt",
     year: "2024",
@@ -599,6 +592,7 @@ export const projects: Project[] = [
   },
   {
     id: "syrinx",
+    tier: "case-study",
     name: "Syrinx",
     subtitle: "Browser game portal with a hand written engine loader",
     year: "2024",
@@ -626,40 +620,11 @@ export const projects: Project[] = [
       { value: "WASM", label: "engine target" },
     ],
     stack: ["React", "Godot", "WebAssembly", "DigitalOcean Spaces", "Vite"],
-  },
-  {
-    id: "hacktu",
-    name: "HackTU 6.0",
-    subtitle: "Thapar's flagship hackathon, with MLH",
-    year: "2024",
-    category: "society",
-    org: "Creative Computing Society × MLH",
-    blurb:
-      "The university's flagship hackathon, run with Major League Hacking. Registration, judging, infrastructure and event operations at full scale.",
-    architecture: [
-      "Registration funnel, online judging platform and the integrations between them, all run on **AWS** behind **Nginx** with **Docker**.",
-      "**Node.js** and **MongoDB** carrying registration and team state through the event window.",
-      "Judging platform had to stay available for the duration, with no maintenance window available.",
-    ],
-    highlights: [
-      "**5,000+ registrations** processed end to end.",
-      "**3,500+ participants** mentored across **28 colleges**.",
-      "Run in collaboration with **MLH**.",
-      "Sponsorship, operations and event logistics alongside the technical stack.",
-    ],
-    availability: {
-      state: "event",
-      note: "The hackathon's own platform, live for the event and its registration window.",
-    },
-    metrics: [
-      { value: "5,000+", label: "registrations" },
-      { value: "3,500+", label: "participants" },
-      { value: "28", label: "colleges" },
-    ],
-    stack: ["Node.js", "MongoDB", "AWS", "Nginx", "Docker"],
+    image: "/projects/syrinx.png",
   },
   {
     id: "helix-backend",
+    tier: "also",
     name: "Helix Registration & Mail",
     subtitle: "The backend behind a full season of events",
     year: "2023",
@@ -689,37 +654,8 @@ export const projects: Project[] = [
     stack: ["Node.js", "Express", "Mongoose", "MongoDB", "Nodemailer"],
   },
   {
-    id: "sat-mailer",
-    name: "Sat Mailer",
-    subtitle: "Unattended mail worker for the festival stack",
-    year: "2025",
-    category: "infra",
-    org: "Creative Computing Society",
-    blurb:
-      "A small worker that does one job properly: drain a mail queue, forever, without anyone watching it.",
-    architecture: [
-      "**Node.js** worker using **firebase-admin** to poll a **Firestore** queue every few seconds.",
-      "Each pending document is sent through **Nodemailer**, then marked in the same pass.",
-      "Failures retry on **capped exponential backoff**, so a provider blip degrades instead of losing mail.",
-      "Structured **pino** logs to stdout and to file, shipped as its own **Docker** service.",
-      "Runs unattended for the whole festival window with no operator.",
-    ],
-    highlights: [
-      "A provider outage delays confirmations rather than dropping them.",
-      "Decoupled from the platform, so a mail failure never blocks a payment.",
-    ],
-    availability: {
-      state: "internal",
-      note: "A worker inside the festival stack. There is nothing to visit.",
-    },
-    metrics: [
-      { value: "24/7", label: "unattended" },
-      { value: "Backoff", label: "capped retry" },
-    ],
-    stack: ["Node.js", "Firebase Admin", "Firestore", "Nodemailer"],
-  },
-  {
     id: "codeboard",
+    tier: "case-study",
     name: "Codeboard",
     subtitle: "Competitive programming leaderboard",
     year: "2024",
@@ -747,9 +683,11 @@ export const projects: Project[] = [
       { value: "1 task", label: "per member" },
     ],
     stack: ["Django", "Celery", "Redis", "PostgreSQL", "React"],
+    image: "/projects/codeboard.png",
   },
   {
     id: "ccs-exam",
+    tier: "case-study",
     name: "CCS Examination Portal",
     subtitle: "Online assessment where the hard part is anti cheat",
     year: "2023",
@@ -781,7 +719,46 @@ export const projects: Project[] = [
     stack: ["Django", "DRF", "PostgreSQL", "React", "face_recognition", "Python"],
   },
   {
+    id: "retrieval-engine",
+    tier: "case-study",
+    name: "Grounded Retrieval Engine",
+    subtitle: "Citation-first retrieval for an AI-native LMS",
+    year: "2026",
+    category: "ai",
+    org: "Architecture specification, v1.0",
+    availability: {
+      state: "building",
+      note: "A v1.0 architecture document rather than a running system. Nothing in it is claimed to work before the phase that builds it.",
+    },
+    blurb:
+      "A retrieval service where every answer resolves to an exact document, page and paragraph, and tenant isolation is a CI test rather than a paragraph in a design doc.",
+    architecture: [
+      "**Retrieval as a service**: the engine is the sole owner of the indices. Producers upload, consumers call `retrieve()`, and nothing else touches the stores.",
+      "Split by cost profile: **ingestion is async and heavy**, **retrieval is sync and fast**, so a large upload can never slow a query.",
+      "Four stores behind one interface: a canonical DB, a **vector index**, a **sparse BM25 index** and blob storage, with **hybrid search plus reranking** across them.",
+      "A **citation and provenance resolver** walks chunk to blocks to page, paragraph and bounding box, so every claim points at the exact place it came from.",
+      "**Tenant isolation is enforced at the index layer** off a signed JWT claim, not in application code, with an adversarial CI test asserting one school's queries never return another's chunks.",
+      "Object storage sits beside the engine: uploads land there first and emit an ingest event.",
+    ],
+    highlights: [
+      "Ingest covers books, class notes, scanned handwriting, slides, images and lecture audio and video.",
+      "Six AI consumers share one retrieval path: assignment generation, test generation, answer evaluation, flash cards, video generation and the learner model.",
+      "Staged across **four phases** with a prior-art review and an implementation roadmap. Phase 0 is born-digital PDFs, a single tenant and dense-only **pgvector**.",
+      "The security claim is a test, not a sentence: the isolation guarantee fails CI if it regresses.",
+      "Knowledge tracing and an explicit latency budget are part of the spec rather than an afterthought.",
+    ],
+    metrics: [
+      { value: "4", label: "index and store types" },
+      { value: "6", label: "AI consumers served" },
+      { value: "4", label: "delivery phases" },
+    ],
+    stack: ["Retrieval", "pgvector", "BM25", "Reranking", "Multimodal", "Provenance", "Multi-tenancy"],
+    featured: 4,
+    image: "/projects/retrieval-engine.png",
+  },
+  {
     id: "paper-checker",
+    tier: "case-study",
     name: "Paper Checker",
     subtitle: "Grading handwritten exam papers with an LLM",
     year: "2026",
@@ -811,6 +788,7 @@ export const projects: Project[] = [
   },
   {
     id: "zonex",
+    tier: "also",
     name: "ZoneX Layout Builder",
     subtitle: "Top down venue editor for crowd simulation",
     year: "2026",
@@ -840,6 +818,7 @@ export const projects: Project[] = [
   },
   {
     id: "ccs-merch",
+    tier: "also",
     name: "CCS Merch Store",
     subtitle: "Storefront and fulfilment for the society",
     year: "2025",
@@ -869,37 +848,8 @@ export const projects: Project[] = [
     stack: ["React", "Vite", "Django REST", "PostgreSQL", "Cashfree"],
   },
   {
-    id: "saturnalia-qr",
-    name: "Saturnalia Band QR",
-    subtitle: "Wristband pass generation and redemption",
-    year: "2025",
-    category: "tooling",
-    org: "Saturnalia · three editions",
-    blurb:
-      "Six hundred festival wristband passes, minted, tiered and tracked, each one a QR code that knows how many times it has been used.",
-    architecture: [
-      "**Python** with **Pillow** and **qrcode**, minting random alphanumeric passes across two tiers.",
-      "Rendered at **high error correction** so the festival logo can be composited into the centre without breaking the scan.",
-      "Every code registered in **JSON** with its tier, a redemption counter and per day scan flags.",
-      "Exclusive tier carries rotated labelling so it is distinguishable at the gate by eye as well as by scan.",
-    ],
-    highlights: [
-      "**600 passes minted**: 120 multi day, 480 single use.",
-      "Redemption state tracked per day, so a multi day band cannot be reused within a day.",
-      "Access control that works when the network at the gate does not.",
-    ],
-    availability: {
-      state: "seasonal",
-      note: "Passes are minted and scanned for the fest window, then the system stands down.",
-    },
-    metrics: [
-      { value: "600", label: "passes minted" },
-      { value: "2", label: "access tiers" },
-    ],
-    stack: ["Python", "Pillow", "qrcode", "JSON"],
-  },
-  {
     id: "ccs-pms",
+    tier: "also",
     name: "CCS Project Management",
     subtitle: "Where the society's work was tracked",
     year: "2023",
@@ -930,6 +880,7 @@ export const projects: Project[] = [
   },
   {
     id: "thapar-food-festival",
+    tier: "also",
     name: "Thapar Food Festival",
     subtitle: "Site for the campus food festival",
     year: "2023",
@@ -955,6 +906,7 @@ export const projects: Project[] = [
   },
   {
     id: "sih-portal",
+    tier: "also",
     name: "SIH Portal",
     subtitle: "Hackathon registration and team formation",
     year: "2023",
@@ -984,6 +936,7 @@ export const projects: Project[] = [
   },
   {
     id: "yearlong",
+    tier: "also",
     name: "Yearlong",
     subtitle: "Society recruitment pipeline",
     year: "2023",
@@ -1014,6 +967,10 @@ export const featuredProjects = projects
   .filter((p) => p.featured)
   .sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99));
 
+/** Projects with a page of their own. */
+export const caseStudies = projects.filter((p) => p.tier === "case-study");
+/** Smaller builds, listed without a page. */
+export const alsoShipped = projects.filter((p) => p.tier === "also");
 export const archiveProjects = projects;
 
 /* ────────────────────────────────────────────────────────────
@@ -1119,7 +1076,7 @@ export const stackGroups: StackGroup[] = [
 export const counters = [
   { value: 750, suffix: "+", label: "LeetCode problems solved", note: "1700+ contest rating" },
   { value: 20, suffix: "K+", label: "Live users on shipped platforms", note: "In production today" },
-  { value: 25, suffix: "", label: "Projects shipped", note: "Platform, infra, AI, events" },
+  { value: 23, suffix: "", label: "Projects shipped", note: "15 written up as case studies" },
   { value: 6000, suffix: "+", label: "Students mentored", note: "Workshops, contests, hackathons" },
 ] as const;
 
@@ -1222,9 +1179,10 @@ export const community: CommunityEntry[] = [
     points: [
       "Ran the university's flagship hackathon end to end with Major League Hacking.",
       "5,000+ registrations processed, 3,500+ participants from 28 colleges.",
-      "Owned technical infrastructure, online judging platforms and integrations.",
+      "Owned technical infrastructure, the online judging platform and the integrations between them, all on AWS behind Nginx with Docker.",
     ],
     stat: { value: "5,000+", label: "registrations handled" },
+    href: "https://hacktu.ccstiet.com/",
   },
   {
     title: "Events and Platforms",

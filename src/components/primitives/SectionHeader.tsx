@@ -26,10 +26,10 @@ export function SectionHeader({
   return (
     <header className={cn("relative", className)}>
       {reduced ? (
-        <div className="mb-8 h-px w-full bg-edge" />
+        <div className="mb-6 h-px w-full bg-edge md:mb-8" />
       ) : (
         <motion.div
-          className="mb-8 h-px w-full origin-left bg-edge"
+          className="mb-6 h-px w-full origin-left bg-edge md:mb-8"
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true, amount: 0.9 }}
@@ -38,12 +38,12 @@ export function SectionHeader({
       )}
       <div
         className={cn(
-          "flex flex-col gap-6 md:flex-row md:items-end md:justify-between",
-          align === "end" && "md:flex-row-reverse",
+          "flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between",
+          align === "end" && "lg:flex-row-reverse",
         )}
       >
         <div>
-          <div className="mb-5 flex items-center gap-3">
+          <div className="mb-4 flex items-center gap-3 md:mb-5">
             <span className="u-mono text-signal">{num}</span>
             <span className="h-px w-8 bg-signal/40" />
             <span className="u-mono text-dim">{label}</span>
@@ -52,12 +52,12 @@ export function SectionHeader({
             as="h2"
             text={title}
             by="word"
-            className="u-display u-fluid-section max-w-[16ch] text-bone"
+            className="u-display u-fluid-section max-w-[20ch] text-bone lg:max-w-[16ch]"
             stagger={0.05}
           />
         </div>
         {lead ? (
-          <p className="u-pretty max-w-md text-base leading-relaxed text-ash md:text-lg">{lead}</p>
+          <p className="u-pretty u-fluid-lead max-w-md leading-relaxed text-ash">{lead}</p>
         ) : null}
       </div>
     </header>

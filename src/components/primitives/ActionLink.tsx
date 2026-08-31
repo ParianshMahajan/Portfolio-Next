@@ -32,14 +32,14 @@ export function ActionLink({
   const Tag = internal ? Link : "a";
 
   return (
-    <Magnetic strength={0.28}>
+    <Magnetic strength={0.28} className="w-full sm:w-auto">
       <Tag
         href={href}
         {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
         {...(download ? { download: "" } : {})}
         data-cursor="hover"
         className={cn(
-          "group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-7 py-3.5 text-sm font-medium transition-colors duration-500",
+          "group relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-full px-5 py-3.5 text-sm font-medium transition-colors duration-500 sm:w-auto sm:justify-start sm:gap-3 sm:px-7",
           variant === "solid" && "bg-bone text-void hover:text-bone",
           variant === "outline" && "border border-edge text-bone hover:text-void",
           variant === "ghost" && "text-bone",

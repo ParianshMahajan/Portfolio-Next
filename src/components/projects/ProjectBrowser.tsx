@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Search, X } from "lucide-react";
-import { archiveProjects, categories, type ProjectCategory } from "@/data/site";
+import { alsoShipped, caseStudies, categories, type ProjectCategory } from "@/data/site";
 import { ProjectCard } from "./ProjectCard";
 import { useMounted, useReducedMotion } from "@/hooks/useMediaFlags";
 import { cn } from "@/lib/utils";
@@ -19,13 +19,13 @@ export function ProjectBrowser() {
 
   const counts = useMemo(() => {
     const map = new Map<string, number>();
-    archiveProjects.forEach((p) => map.set(p.category, (map.get(p.category) ?? 0) + 1));
+    caseStudies.forEach((p) => map.set(p.category, (map.get(p.category) ?? 0) + 1));
     return map;
   }, []);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return archiveProjects.filter((project) => {
+    return caseStudies.filter((project) => {
       if (filter !== ALL && project.category !== filter) return false;
       if (!q) return true;
       return [
@@ -47,8 +47,11 @@ export function ProjectBrowser() {
     <div>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-1.5">
-          <Pill label="All" value={ALL} active={filter} onSelect={setFilter} count={archiveProjects.length} />
-          {categories.map((category) => (
+          <Pill label="All" value={ALL} active={filter} onSelect={setFilter} count={caseStudies.length} />
+          {/* A category with nothing in it is not a filter, it is a dead end. */}
+          {categories
+            .filter((category) => (counts.get(category.id) ?? 0) > 0)
+            .map((category) => (
             <Pill
               key={category.id}
               label={category.label}
@@ -85,7 +88,7 @@ export function ProjectBrowser() {
 
       <div className="mt-4 flex items-center justify-between border-b border-edge pb-4">
         <span className="u-mono text-dim">
-          {results.length} {results.length === 1 ? "project" : "projects"}
+          {results.length} case {results.length === 1 ? "study" : "studies"}
         </span>
         <span className="u-mono hidden text-dim md:inline">Select to open</span>
       </div>
@@ -107,6 +110,8 @@ export function ProjectBrowser() {
         </AnimatePresence>
       </ul>
 
+      {query.trim() === "" && filter === ALL ? <AlsoShipped /> : null}
+
       {results.length === 0 ? (
         <div className="mt-10 rounded-2xl border border-dashed border-edge py-16 text-center">
           <p className="u-display text-xl text-bone">Nothing matches that.</p>
@@ -114,6 +119,45 @@ export function ProjectBrowser() {
         </div>
       ) : null}
     </div>
+  );
+}
+
+/** Smaller builds. Named and dated, with no page pretending to be a case study. */
+function AlsoShipped() {
+  return (
+    <section className="mt-16 md:mt-20">
+      <div className="flex items-end justify-between border-b border-edge pb-4">
+        <div>
+          <span className="u-mono text-signal">Also shipped</span>
+          <p className="u-pretty mt-2 max-w-lg text-[13.5px] leading-relaxed text-dim">
+            Smaller builds and event tooling. Listed for completeness rather than written up.
+          </p>
+        </div>
+        <span className="u-mono shrink-0 text-dim">{alsoShipped.length}</span>
+      </div>
+
+      <ul className="mt-2">
+        {alsoShipped.map((project) => (
+          <li
+            key={project.id}
+            className="flex flex-col gap-1.5 border-b border-edge/60 py-4 sm:flex-row sm:items-baseline sm:gap-5"
+          >
+            <span className="u-mono w-12 shrink-0 text-dim">{project.year}</span>
+            <span className="flex-1">
+              <span className="text-[15px] text-bone">{project.name}</span>
+              <span className="mt-0.5 block text-[13px] text-ash sm:mt-1">{project.subtitle}</span>
+            </span>
+            <span className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 sm:max-w-[16rem] sm:justify-end">
+              {project.stack.slice(0, 3).map((tech) => (
+                <span key={tech} className="u-mono text-[9px] text-dim">
+                  {tech}
+                </span>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

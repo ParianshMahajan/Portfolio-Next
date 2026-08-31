@@ -20,7 +20,12 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
       >
         <div className="relative aspect-[16/10] w-full overflow-hidden">
           <div className="absolute inset-0 transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
-            <ProjectMedia project={project} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 30vw" priority={index < 3} />
+            <ProjectMedia
+              project={project}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 30vw"
+              priority={index < 3}
+              artClass="[--art-scale:0.9]"
+            />
           </div>
           <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent" />
           <span className="u-mono absolute top-3 left-3 rounded-full bg-void/70 px-2.5 py-1 text-[9px] text-ash backdrop-blur-sm">

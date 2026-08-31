@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { archiveProjects, categories, featuredProjects, type Project } from "@/data/site";
+import { alsoShipped, caseStudies, categories, featuredProjects, type Project } from "@/data/site";
 import { SectionHeader } from "@/components/primitives/SectionHeader";
 import { ProjectMedia } from "@/components/projects/ProjectMedia";
 import { RichText } from "@/components/primitives/RichText";
@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 export function Work() {
   return (
-    <section id="work" className="relative scroll-mt-20 py-16 md:py-24">
+    <section id="work" className="relative scroll-mt-20 py-14 md:py-24">
       <div className="u-container">
         <SectionHeader
           num="03"
@@ -67,20 +67,20 @@ function AllProjectsBar() {
 
       <span className="relative z-10">
         <span className="u-mono block text-dim transition-colors duration-500 group-hover:text-void/60">
-          {archiveProjects.length} builds in total
+          {caseStudies.length} case studies, {alsoShipped.length} more listed
         </span>
-        <span className="u-display mt-3 block text-[clamp(1.9rem,5vw,3.8rem)] leading-none text-bone transition-colors duration-500 group-hover:text-void">
+        <span className="u-display mt-2.5 block text-[clamp(1.5rem,5vw,3.8rem)] leading-none text-bone transition-colors duration-500 group-hover:text-void md:mt-3">
           View all projects
         </span>
         <span className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5">
-          {categories.map((category) => (
+          {categories.filter((c) => caseStudies.some((p) => p.category === c.id)).map((category) => (
             <span
               key={category.id}
               className="u-mono text-dim transition-colors duration-500 group-hover:text-void/55"
             >
               {category.label}
               <span className="ml-1.5 opacity-60">
-                {archiveProjects.filter((p) => p.category === category.id).length}
+                {caseStudies.filter((p) => p.category === category.id).length}
               </span>
             </span>
           ))}
@@ -107,10 +107,10 @@ function CaseStudy({ project, index, isLast }: { project: Project; index: number
   const mediaY = useTransform(mediaProgress, [0, 1], ["-6%", "6%"]);
 
   return (
-    <div ref={wrapRef} className={cn("relative", isLast ? "lg:h-[104vh]" : "lg:h-[120vh]")}>
+    <div ref={wrapRef} className={cn("relative", isLast ? "xl:h-[104vh]" : "xl:h-[120vh]")}>
       <motion.article
         style={reduced ? undefined : { scale }}
-        className="relative mb-5 overflow-hidden rounded-2xl border border-edge bg-ink lg:sticky lg:top-[8vh] lg:mb-0 lg:h-[82vh]"
+        className="relative mb-5 overflow-hidden rounded-2xl border border-edge bg-ink xl:sticky xl:top-[8vh] xl:mb-0 xl:h-[82vh]"
       >
         {reduced ? null : (
           <motion.span
@@ -120,8 +120,8 @@ function CaseStudy({ project, index, isLast }: { project: Project; index: number
           />
         )}
 
-        <div className="grid h-full lg:grid-cols-12">
-          <div className="order-2 flex flex-col justify-between gap-6 p-6 md:p-8 lg:order-1 lg:col-span-5 lg:p-10">
+        <div className="grid h-full xl:grid-cols-12">
+          <div className="order-2 flex flex-col justify-between gap-6 p-5 sm:p-7 xl:order-1 xl:col-span-5 xl:p-10">
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="u-mono text-signal">{String(index + 1).padStart(2, "0")}</span>
@@ -130,14 +130,14 @@ function CaseStudy({ project, index, isLast }: { project: Project; index: number
                   {category?.label}
                 </span>
                 <span className="u-mono text-dim">{project.year}</span>
-                <span className="u-mono text-dim">· {availabilityLabel(project.availability.state)}</span>
+                <span className="u-mono text-dim">{availabilityLabel(project.availability.state)}</span>
               </div>
 
-              <h3 className="u-display mt-5 text-[clamp(1.8rem,3.4vw,2.75rem)] text-bone">{project.name}</h3>
-              <p className="mt-1.5 text-[14px] text-signal">{project.subtitle}</p>
+              <h3 className="u-display u-fluid-title mt-4 text-bone md:mt-5">{project.name}</h3>
+              <p className="u-fluid-body mt-1.5 text-signal">{project.subtitle}</p>
               {project.org ? <p className="u-mono mt-3 text-dim">{project.org}</p> : null}
 
-              <p className="u-pretty mt-5 max-w-md text-[14px] leading-relaxed text-ash">{project.blurb}</p>
+              <p className="u-pretty u-fluid-body mt-4 max-w-md leading-relaxed text-ash md:mt-5">{project.blurb}</p>
 
               <ul className="mt-5 hidden space-y-2 xl:block">
                 {(project.architecture ?? project.highlights).slice(0, 3).map((point) => (
@@ -154,7 +154,7 @@ function CaseStudy({ project, index, isLast }: { project: Project; index: number
                 {project.metrics.map((metric) => (
                   <div key={metric.label} className="bg-ink px-3 py-3.5">
                     <dt className="sr-only">{metric.label}</dt>
-                    <dd className="u-display text-[clamp(0.95rem,1.2vw,1.35rem)] whitespace-nowrap text-bone">
+                    <dd className="u-display text-[clamp(0.9rem,2.6vw,1.35rem)] whitespace-nowrap text-bone">
                       {metric.value}
                     </dd>
                     <p className="mt-1 text-[10px] leading-tight text-dim">{metric.label}</p>
@@ -200,7 +200,7 @@ function CaseStudy({ project, index, isLast }: { project: Project; index: number
             </div>
           </div>
 
-          <div className="relative order-1 min-h-[240px] overflow-hidden border-edge bg-slab sm:min-h-[300px] lg:order-2 lg:col-span-7 lg:min-h-0 lg:border-l">
+          <div className="relative order-1 min-h-[240px] overflow-hidden border-edge bg-slab sm:min-h-[300px] xl:order-2 xl:col-span-7 xl:min-h-0 xl:border-l">
             <Link
               href={`/projects/${project.id}`}
               tabIndex={-1}
@@ -247,8 +247,15 @@ function CaseStudy({ project, index, isLast }: { project: Project; index: number
                   </div>
                 </>
               ) : (
-                <motion.div className="absolute inset-[-7%]" style={reduced ? undefined : { y: mediaY }}>
-                  <ProjectMedia project={project} sizes="(max-width: 1024px) 100vw, 58vw" artScale={1.3} />
+                <motion.div
+                  className="absolute inset-x-0 -top-[7%] -bottom-[7%]"
+                  style={reduced ? undefined : { y: mediaY }}
+                >
+                  <ProjectMedia
+                    project={project}
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    artClass="[--art-scale:0.9] sm:[--art-scale:1.05] xl:[--art-scale:1.25]"
+                  />
                 </motion.div>
               )}
             </Link>

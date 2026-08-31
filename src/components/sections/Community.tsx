@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 export function Community() {
   return (
-    <section id="community" className="relative scroll-mt-20 py-16 md:py-24">
+    <section id="community" className="relative scroll-mt-20 py-14 md:py-24">
       <div className="u-container">
         <SectionHeader
           num="07"
@@ -24,7 +24,7 @@ export function Community() {
               delay={index * 0.08}
               className={cn("h-full", index === 1 && "lg:translate-y-8", index === 2 && "lg:translate-y-16", index === 3 && "lg:translate-y-24")}
             >
-              <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-edge bg-ink p-6 transition-colors duration-500 hover:border-bone/20">
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-edge bg-ink p-5 transition-colors duration-500 hover:border-bone/20 sm:p-6">
                 <span
                   aria-hidden
                   className="u-display pointer-events-none absolute -right-4 -bottom-7 select-none text-[5.5rem] leading-none text-bone/[0.035] transition-all duration-700 group-hover:text-signal/[0.08]"
@@ -34,7 +34,7 @@ export function Community() {
 
                 <div className="relative">
                   <span className="u-mono text-signal">{entry.period}</span>
-                  <h3 className="u-display mt-3 text-xl text-bone">{entry.title}</h3>
+                  <h3 className="u-display mt-3 text-lg text-bone sm:text-xl">{entry.title}</h3>
                   <p className="mt-1 text-[13px] text-ash">{entry.org}</p>
                 </div>
 

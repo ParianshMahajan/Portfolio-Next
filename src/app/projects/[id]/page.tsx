@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { archiveProjects, categories } from "@/data/site";
+import { caseStudies, categories } from "@/data/site";
 import { ProjectRail } from "@/components/projects/ProjectRail";
 import { ProjectMedia } from "@/components/projects/ProjectMedia";
 import { Availability, availabilityLabel, availabilityTone } from "@/components/projects/Availability";
@@ -10,28 +10,28 @@ import { Reveal } from "@/components/primitives/Reveal";
 import { RichText } from "@/components/primitives/RichText";
 
 export function generateStaticParams() {
-  return archiveProjects.map((project) => ({ id: project.id }));
+  return caseStudies.map((project) => ({ id: project.id }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  const project = archiveProjects.find((p) => p.id === id);
+  const project = caseStudies.find((p) => p.id === id);
   if (!project) return { title: "Project not found" };
   return { title: project.name, description: project.blurb };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const index = archiveProjects.findIndex((p) => p.id === id);
+  const index = caseStudies.findIndex((p) => p.id === id);
   if (index === -1) notFound();
 
-  const project = archiveProjects[index];
+  const project = caseStudies[index];
   const category = categories.find((c) => c.id === project.category);
-  const previous = archiveProjects[index - 1];
-  const next = archiveProjects[index + 1];
+  const previous = caseStudies[index - 1];
+  const next = caseStudies[index + 1];
 
   return (
-    <div className="u-container pt-[104px] pb-20 md:pt-[128px]">
+    <div className="u-container pt-[96px] pb-16 md:pt-[128px] md:pb-20">
       <div className="flex flex-col gap-12 lg:grid lg:grid-cols-12 lg:gap-12">
         <aside className="order-2 border-t border-edge pt-8 lg:order-1 lg:col-span-3 lg:border-0 lg:pt-0">
           <ProjectRail activeId={project.id} />
@@ -49,7 +49,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
 
           <Reveal className="mt-6">
             <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-edge bg-slab">
-              <ProjectMedia project={project} sizes="(max-width: 1024px) 100vw, 70vw" priority artScale={1.45} />
+              <ProjectMedia
+                project={project}
+                sizes="(max-width: 1024px) 100vw, 70vw"
+                priority
+                artClass="[--art-scale:0.8] sm:[--art-scale:1.05] lg:[--art-scale:1.4]"
+              />
             </div>
           </Reveal>
 
@@ -66,13 +71,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
               {project.org ? <span className="u-mono text-dim">· {project.org}</span> : null}
             </div>
 
-            <h1 className="u-display mt-5 text-[clamp(2rem,4.6vw,3.4rem)] text-bone">{project.name}</h1>
-            <p className="mt-2 text-[15px] text-signal md:text-base">{project.subtitle}</p>
+            <h1 className="u-display u-fluid-section mt-4 text-bone md:mt-5">{project.name}</h1>
+            <p className="u-fluid-body mt-2 text-signal">{project.subtitle}</p>
           </header>
 
           <div className="mt-10 grid gap-10 md:grid-cols-12">
             <div className="md:col-span-7">
-              <p className="u-pretty text-[16px] leading-relaxed text-bone/90">{project.blurb}</p>
+              <p className="u-pretty u-fluid-lead leading-relaxed text-bone/90">{project.blurb}</p>
 
               {project.architecture ? (
                 <>
@@ -81,7 +86,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                   </h2>
                   <ul className="mt-5 space-y-3">
                     {project.architecture.map((point) => (
-                      <li key={point} className="flex gap-3 text-[14.5px] leading-relaxed text-ash">
+                      <li key={point} className="u-fluid-body flex gap-3 leading-relaxed text-ash">
                         <span className="mt-2.5 h-px w-3.5 shrink-0 bg-signal" />
                         <RichText text={point} className="u-pretty" />
                       </li>
@@ -95,7 +100,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
               </h2>
               <ul className="mt-5 space-y-3">
                 {project.highlights.map((point) => (
-                  <li key={point} className="flex gap-3 text-[14.5px] leading-relaxed text-ash">
+                  <li key={point} className="u-fluid-body flex gap-3 leading-relaxed text-ash">
                     <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-dim" />
                     <RichText text={point} className="u-pretty" />
                   </li>

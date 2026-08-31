@@ -23,7 +23,7 @@ export function About() {
   const imageY = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
 
   return (
-    <section id="about" className="relative scroll-mt-20 py-16 md:py-24">
+    <section id="about" className="relative scroll-mt-20 py-14 md:py-24">
       <div className="u-container">
         <SectionHeader num="01" label="About" title="Engineer first, and stubborn about the details." />
 
@@ -31,10 +31,10 @@ export function About() {
           <div className="lg:col-span-7">
             <ScrollText
               text={profile.intro}
-              className="u-fluid-lead u-pretty font-display font-medium leading-[1.28] tracking-[-0.02em]"
+              className="u-fluid-lead u-pretty font-display font-medium leading-[1.3] tracking-[-0.02em]"
             />
 
-            <Reveal className="mt-10 max-w-xl space-y-5 text-[15px] leading-relaxed text-ash md:text-base" delay={0.05}>
+            <Reveal className="u-fluid-body mt-8 max-w-xl space-y-4 leading-relaxed text-ash md:mt-10 md:space-y-5" delay={0.05}>
               <p>
                 My work sits on both sides of the stack. On one side: containers, VPCs, CDK stacks, CI/CD and the
                 unglamorous work of making a legacy service run somewhere new without forking it. On the other:
@@ -49,9 +49,9 @@ export function About() {
 
             <Stagger className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-edge bg-edge sm:grid-cols-2">
               {facts.map((fact) => (
-                <Stagger.Item key={fact.label} className="bg-ink p-6">
+                <Stagger.Item key={fact.label} className="bg-ink p-5 sm:p-6">
                   <span className="u-mono text-dim">{fact.label}</span>
-                  <p className="mt-3 text-base font-medium text-bone">{fact.value}</p>
+                  <p className="u-fluid-body mt-3 font-medium text-bone">{fact.value}</p>
                   <p className="mt-1 text-[13px] text-dim">{fact.note}</p>
                 </Stagger.Item>
               ))}
@@ -88,7 +88,7 @@ export function About() {
 
               <Reveal delay={0.08} className="mt-6 rounded-2xl border border-edge bg-ink p-6">
                 <span className="u-mono text-dim">Right now</span>
-                <p className="mt-3 text-[15px] leading-relaxed text-bone">
+                <p className="u-fluid-body mt-3 leading-relaxed text-bone">
                   Six months of payments infrastructure at Amazon behind me, and a B.E. in Computer Science from Thapar
                   Institute closing out.
                 </p>

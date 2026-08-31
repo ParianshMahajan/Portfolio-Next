@@ -1,6 +1,7 @@
 "use client";
 
 import { Frame, Panel, Line, Tag, Caption } from "./primitives";
+import { cn } from "@/lib/utils";
 
 /**
  * Per-project artwork.
@@ -11,7 +12,7 @@ import { Frame, Panel, Line, Tag, Caption } from "./primitives";
  * Nothing is procedurally generated and nothing repeats, because a shared motif
  * across twenty projects reads as filler.
  */
-export function ProjectVisual({ id, scale = 1 }: { id: string; scale?: number }) {
+export function ProjectVisual({ id, className }: { id: string; className?: string }) {
   const Art = ART[id];
   const content = Art ? <Art /> : (
     <Frame>
@@ -20,11 +21,9 @@ export function ProjectVisual({ id, scale = 1 }: { id: string; scale?: number })
       </Panel>
     </Frame>
   );
-  return (
-    <div className="h-full w-full" style={{ ["--art-scale" as string]: String(scale) }}>
-      {content}
-    </div>
-  );
+  // Scale comes in as a `--art-scale` utility class so it can differ per
+  // breakpoint. A single desktop value overflowed the frame on phones.
+  return <div className={cn("h-full w-full", className)}>{content}</div>;
 }
 
 export const hasVisual = (id: string) => Boolean(ART[id]);

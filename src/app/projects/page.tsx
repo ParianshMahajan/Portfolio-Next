@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { archiveProjects } from "@/data/site";
+import { alsoShipped, caseStudies } from "@/data/site";
 import { ProjectBrowser } from "@/components/projects/ProjectBrowser";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: `All ${archiveProjects.length} projects by Pariansh Mahajan, across platform, infrastructure, AI, interactive, tooling and events.`,
+  description: `${caseStudies.length} case studies by Pariansh Mahajan, across platform, infrastructure, AI, interactive work and tooling.`,
 };
 
 export default function ProjectsPage() {
   return (
-    <div className="u-container pt-[104px] pb-24 md:pt-[132px]">
+    <div className="u-container pt-[96px] pb-20 md:pt-[132px] md:pb-24">
       <Link
         href="/"
         data-cursor="hover"
@@ -21,17 +21,17 @@ export default function ProjectsPage() {
         Back to index
       </Link>
 
-      <header className="mt-8 border-b border-edge pb-10 md:mt-12">
+      <header className="mt-6 border-b border-edge pb-8 md:mt-12 md:pb-10">
         <div className="mb-5 flex items-center gap-3">
           <span className="u-mono text-signal">04</span>
           <span className="h-px w-8 bg-signal/40" />
           <span className="u-mono text-dim">Archive</span>
         </div>
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h1 className="u-display u-fluid-section max-w-[14ch] text-bone">Everything, on the record.</h1>
-          <p className="u-pretty max-w-md text-[15px] leading-relaxed text-ash">
-            {archiveProjects.length} builds across platform, infrastructure, AI, interactive work, tooling and events.
-            Search it or filter by layer.
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <h1 className="u-display u-fluid-section max-w-[18ch] text-bone lg:max-w-[14ch]">Everything, on the record.</h1>
+          <p className="u-pretty u-fluid-body max-w-md leading-relaxed text-ash">
+            {caseStudies.length} written up in full, {alsoShipped.length} more listed below. Platform,
+            infrastructure, AI, interactive work and tooling. Search it or filter by layer.
           </p>
         </div>
       </header>

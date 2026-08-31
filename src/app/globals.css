@@ -135,15 +135,42 @@
     text-wrap: pretty;
   }
 
-  /* Fluid clamp helpers used by the oversized editorial type */
+  /*
+   * Fluid type scale.
+   *
+   * Every step interpolates linearly between a real mobile size at 390px and a
+   * real desktop size at 1440px, rather than clamping to a shared minimum.
+   * Clamping alone collapsed the hierarchy on phones: the section heading and
+   * the statement under it both bottomed out around 30px and read as one size.
+   */
   .u-fluid-hero {
-    font-size: clamp(2.5rem, 8.7vw, 8.6rem);
+    /*
+     * Viewport-proportional rather than interpolated, so the name fills the
+     * width of a phone the way it fills a desktop. A desktop-anchored ramp left
+     * it at ~40% of a 390px screen, which is the opposite of a hero.
+     * 320 -> 53px · 390 -> 64px · 768 -> 127px · 834+ -> capped at 8.6rem
+     */
+    font-size: clamp(2.4rem, 16.5vw, 8.6rem);
   }
   .u-fluid-section {
-    font-size: clamp(1.85rem, 4.4vw, 4rem);
+    /* 1.9rem @390  ->  4rem @1440 */
+    font-size: clamp(1.9rem, 1.12rem + 3.2vw, 4rem);
+  }
+  .u-fluid-statement {
+    /* 1.35rem @390  ->  3.4rem @1440 */
+    font-size: clamp(1.35rem, 0.59rem + 3.12vw, 3.4rem);
+  }
+  .u-fluid-title {
+    /* 1.45rem @390  ->  2.75rem @1440 */
+    font-size: clamp(1.45rem, 0.73rem + 2.95vw, 2.75rem);
   }
   .u-fluid-lead {
-    font-size: clamp(1.05rem, 1.6vw, 1.5rem);
+    /* 1rem @390  ->  1.5rem @1440 */
+    font-size: clamp(1rem, 0.81rem + 0.76vw, 1.5rem);
+  }
+  .u-fluid-body {
+    /* 0.9rem @390  ->  1rem @1440 */
+    font-size: clamp(0.9rem, 0.84rem + 0.24vw, 1rem);
   }
 
   .u-mask-line {

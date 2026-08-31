@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { archiveProjects, categories, type Project } from "@/data/site";
+import { caseStudies, categories, type Project } from "@/data/site";
 import { availabilityTone } from "./Availability";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +12,30 @@ import { cn } from "@/lib/utils";
  */
 export function ProjectRail({ activeId }: { activeId: string }) {
   const activeRef = useRef<HTMLAnchorElement>(null);
+  const paneRef = useRef<HTMLDivElement>(null);
+  /**
+   * Only take the wheel away from the page when the rail actually has somewhere
+   * to scroll. A short rail that still swallowed the wheel just felt broken.
+   */
+  const [scrollable, setScrollable] = useState(false);
+
+  const measure = useCallback(() => {
+    const pane = paneRef.current;
+    if (pane) setScrollable(pane.scrollHeight - pane.clientHeight > 4);
+  }, []);
+
+  useEffect(() => {
+    measure();
+    const pane = paneRef.current;
+    if (!pane) return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(pane);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [measure]);
 
   useEffect(() => {
     activeRef.current?.scrollIntoView({ block: "nearest" });
@@ -20,7 +44,7 @@ export function ProjectRail({ activeId }: { activeId: string }) {
   const grouped = categories
     .map((category) => ({
       category,
-      items: archiveProjects.filter((p) => p.category === category.id),
+      items: caseStudies.filter((p) => p.category === category.id),
     }))
     .filter((group) => group.items.length > 0);
 
@@ -28,10 +52,11 @@ export function ProjectRail({ activeId }: { activeId: string }) {
     <nav aria-label="All projects" className="lg:sticky lg:top-[88px]">
       <div className="mb-4 flex items-center justify-between border-b border-edge pb-3">
         <span className="u-mono text-dim">Browse all projects</span>
-        <span className="u-mono text-dim">{archiveProjects.length}</span>
+        <span className="u-mono text-dim">{caseStudies.length}</span>
       </div>
       <div
-        data-lenis-prevent
+        ref={paneRef}
+        {...(scrollable ? { "data-lenis-prevent": "" } : {})}
         className="overscroll-contain lg:max-h-[calc(100vh-150px)] lg:overflow-y-auto lg:pr-2"
       >
         {grouped.map(({ category, items }) => (
