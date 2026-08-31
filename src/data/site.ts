@@ -269,7 +269,6 @@ export const projects: Project[] = [
       { value: "4", label: "sensing modalities" },
     ],
     stack: ["Python", "TensorFlow", "Keras", "OpenCV", "Google Earth Engine", "Sentinel 2", "LiDAR"],
-    featured: 2,
     image: "/projects/plotpatrol.png",
   },
   {
@@ -343,7 +342,7 @@ export const projects: Project[] = [
       { value: "6", label: "roles, 3 dashboards" },
     ],
     stack: ["Next.js", "Go", "MongoDB", "Groq", "LLM", "ISR"],
-    featured: 5,
+    featured: 2,
     image: "/projects/dsai.png",
     href: "https://dsai.thapar.edu/",
     hrefLabel: "dsai.thapar.edu",
@@ -454,6 +453,7 @@ export const projects: Project[] = [
     image: "/projects/sitesync.png",
     href: "https://sitesync.pariansh.com/",
     hrefLabel: "sitesync.pariansh.com",
+    featured: 5,
     repo: "https://github.com/ParianshMahajan/SiteSync",
   },
   {
