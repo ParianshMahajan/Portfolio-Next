@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Magnetic } from "./Magnetic";
@@ -11,7 +12,6 @@ type Props = {
   external?: boolean;
   variant?: "solid" | "outline" | "ghost";
   className?: string;
-  cursorLabel?: string;
   download?: boolean;
 };
 
@@ -25,17 +25,19 @@ export function ActionLink({
   external,
   variant = "solid",
   className,
-  cursorLabel,
   download,
 }: Props) {
+  // Internal routes go through next/link so the navigation stays client side.
+  const internal = !external && href.startsWith("/") && !download;
+  const Tag = internal ? Link : "a";
+
   return (
     <Magnetic strength={0.28}>
-      <a
+      <Tag
         href={href}
         {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
         {...(download ? { download: "" } : {})}
-        data-cursor={cursorLabel ? "label" : "hover"}
-        data-cursor-label={cursorLabel}
+        data-cursor="hover"
         className={cn(
           "group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-7 py-3.5 text-sm font-medium transition-colors duration-500",
           variant === "solid" && "bg-bone text-void hover:text-bone",
@@ -66,7 +68,7 @@ export function ActionLink({
           className="relative z-10 h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           strokeWidth={1.75}
         />
-      </a>
+      </Tag>
     </Magnetic>
   );
 }

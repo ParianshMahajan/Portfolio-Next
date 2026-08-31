@@ -1,18 +1,100 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
 import { ArrowUpRight, Minus, Plus } from "lucide-react";
 import { education, experience, type Experience as ExperienceItem } from "@/data/site";
 import { SectionHeader } from "@/components/primitives/SectionHeader";
 import { Reveal } from "@/components/primitives/Reveal";
+import { useFinePointer, useReducedMotion } from "@/hooks/useMediaFlags";
+import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 import { cn } from "@/lib/utils";
 
 export function Experience() {
-  const [open, setOpen] = useState<string | null>(experience[0].id);
+  const [active, setActive] = useState(experience[0].id);
+  const [reserved, setReserved] = useState<number | null>(null);
+  const rowRefs = useRef(new Map<string, HTMLDivElement>());
+  const bodyRefs = useRef(new Map<string, HTMLDivElement>());
+  const fine = useFinePointer();
+  const reduced = useReducedMotion();
+
+  const registerRow = useCallback((id: string, node: HTMLDivElement | null) => {
+    if (node) rowRefs.current.set(id, node);
+    else rowRefs.current.delete(id);
+  }, []);
+
+  const registerBody = useCallback((id: string, node: HTMLDivElement | null) => {
+    if (node) bodyRefs.current.set(id, node);
+    else bodyRefs.current.delete(id);
+  }, []);
+
+  /**
+   * Every row reserves the same height, equal to the tallest body.
+   *
+   * This is the whole trick. Animating height meant opening a row pushed
+   * everything below it down while you were scrolling, so the page slid out
+   * from under you. With the space reserved up front the layout never moves,
+   * and because every row is the same size each role gets the same amount of
+   * scroll to itself.
+   */
+  useIsomorphicLayoutEffect(() => {
+    const measure = () => {
+      let max = 0;
+      bodyRefs.current.forEach((node) => {
+        max = Math.max(max, node.scrollHeight);
+      });
+      if (max > 0) setReserved(max);
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    bodyRefs.current.forEach((node) => observer.observe(node));
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  // Whichever row header sits closest to the reading line is the open one.
+  useEffect(() => {
+    if (reduced) return;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.4;
+      let best: string | null = null;
+      let bestDistance = Number.POSITIVE_INFINITY;
+
+      rowRefs.current.forEach((node, id) => {
+        const rect = node.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+        const distance = Math.abs(rect.top + 40 - line);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = id;
+        }
+      });
+      if (best) setActive(best);
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [reduced]);
 
   return (
-    <section id="experience" className="relative scroll-mt-20 py-24 md:py-36">
+    <section id="experience" className="relative scroll-mt-20 py-16 md:py-24">
       <div className="u-container">
         <SectionHeader
           num="02"
@@ -21,33 +103,42 @@ export function Experience() {
           lead="Three places, one pattern: take something people already depend on, and make it hold more weight."
         />
 
-        <div className="mt-16 md:mt-24">
+        <div className="mt-12 md:mt-16">
           {experience.map((item, index) => (
-            <Reveal key={item.id} delay={index * 0.05}>
-              <Row item={item} isOpen={open === item.id} onToggle={() => setOpen(open === item.id ? null : item.id)} />
-            </Reveal>
+            <Row
+              key={item.id}
+              item={item}
+              index={index}
+              isOpen={active === item.id}
+              reserved={reserved}
+              registerRow={registerRow}
+              registerBody={registerBody}
+              onHover={() => {
+                if (fine) setActive(item.id);
+              }}
+            />
           ))}
           <div className="h-px w-full bg-edge" />
 
-          <Reveal delay={0.1}>
-            <div className="mt-14 grid gap-6 rounded-2xl border border-edge bg-ink p-7 md:grid-cols-12 md:items-center md:p-9">
+          <Reveal delay={0.05}>
+            <div className="mt-10 grid gap-5 rounded-2xl border border-edge bg-ink p-6 md:grid-cols-12 md:items-center md:p-8">
               <div className="md:col-span-2">
                 <span className="u-mono text-signal">Education</span>
               </div>
               <div className="md:col-span-6">
-                <h3 className="u-display text-2xl text-bone md:text-3xl">{education.school}</h3>
-                <p className="mt-2 text-[15px] text-ash">
-                  {education.degree} — {education.place}
+                <h3 className="u-display text-xl text-bone md:text-2xl">{education.school}</h3>
+                <p className="mt-1.5 text-[14px] text-ash">
+                  {education.degree}, {education.place}
                 </p>
               </div>
               <div className="flex items-center gap-8 md:col-span-4 md:justify-end">
                 <div>
                   <span className="u-mono text-dim">CGPA</span>
-                  <p className="u-display mt-1 text-2xl text-bone">{education.cgpa}</p>
+                  <p className="u-display mt-1 text-xl text-bone">{education.cgpa}</p>
                 </div>
                 <div>
                   <span className="u-mono text-dim">Period</span>
-                  <p className="mt-1.5 text-[15px] text-bone">{education.period}</p>
+                  <p className="mt-1.5 text-[14px] text-bone">{education.period}</p>
                 </div>
               </div>
             </div>
@@ -60,129 +151,132 @@ export function Experience() {
 
 function Row({
   item,
+  index,
   isOpen,
-  onToggle,
+  reserved,
+  onHover,
+  registerRow,
+  registerBody,
 }: {
   item: ExperienceItem;
+  index: number;
   isOpen: boolean;
-  onToggle: () => void;
+  reserved: number | null;
+  onHover: () => void;
+  registerRow: (id: string, node: HTMLDivElement | null) => void;
+  registerBody: (id: string, node: HTMLDivElement | null) => void;
 }) {
   return (
-    <div className="group relative border-t border-edge">
-      {/* Hover wash + oversized ghost year */}
+    <div
+      ref={(node) => registerRow(item.id, node)}
+      onPointerEnter={onHover}
+      className="group relative border-t border-edge"
+    >
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 origin-bottom scale-y-0 bg-slab transition-transform duration-[650ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
+        className={cn(
+          "pointer-events-none absolute inset-0 bg-slab transition-opacity duration-[600ms]",
+          isOpen ? "opacity-100" : "opacity-0",
+        )}
       />
       <span
         aria-hidden
-        className="u-display pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 select-none text-[7rem] leading-none text-bone/[0.035] opacity-0 transition-all duration-700 group-hover:opacity-100 lg:right-10 lg:text-[10rem]"
+        className={cn(
+          "u-display pointer-events-none absolute top-4 right-4 select-none text-[5rem] leading-none text-bone/[0.04] transition-opacity duration-700 lg:right-8 lg:text-[8rem]",
+          isOpen ? "opacity-100" : "opacity-0",
+        )}
       >
         {item.year}
       </span>
 
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={isOpen}
-        data-cursor="hover"
-        className="relative flex w-full items-start gap-5 py-8 text-left md:items-center md:py-10"
-      >
-        <span className="u-mono mt-2 w-8 shrink-0 text-dim md:mt-0">0{experience.indexOf(item) + 1}</span>
+      <div className="relative flex items-start gap-4 py-6 md:items-center md:py-7">
+        <span className="u-mono mt-1.5 w-7 shrink-0 text-dim md:mt-0">0{index + 1}</span>
 
-        <span className="flex-1">
-          <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <div className="flex-1">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span
               className={cn(
-                "u-display text-[clamp(1.75rem,4.1vw,3.1rem)] transition-colors duration-500",
-                isOpen ? "text-bone" : "text-bone/85 group-hover:text-bone",
+                "u-display text-[clamp(1.5rem,3.2vw,2.4rem)] transition-colors duration-500",
+                isOpen ? "text-bone" : "text-bone/60",
               )}
             >
               {item.company}
             </span>
             {item.team ? <span className="u-mono text-signal">{item.team}</span> : null}
-          </span>
-          <span className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-ash md:text-sm">
+          </div>
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-ash">
             <span>{item.role}</span>
             <span className="h-1 w-1 rounded-full bg-dim" />
             <span className="text-dim">{item.place}</span>
-          </span>
-        </span>
+          </div>
+        </div>
 
         <span className="hidden shrink-0 text-right md:block">
           <span className="u-mono text-ash">{item.period}</span>
         </span>
 
         <span
+          aria-hidden
           className={cn(
-            "mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-all duration-500 md:mt-0",
-            isOpen ? "border-signal bg-signal text-void" : "border-edge text-ash group-hover:border-bone/40 group-hover:text-bone",
+            "mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-all duration-500 md:mt-0",
+            isOpen ? "border-signal bg-signal text-void" : "border-edge text-ash",
           )}
         >
-          {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+          {isOpen ? <Minus className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
         </span>
-      </button>
+      </div>
 
-      <AnimatePresence initial={false}>
-        {isOpen ? (
-          <motion.div
-            key="body"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ height: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }, opacity: { duration: 0.32 } }}
-            className="relative overflow-hidden"
-          >
-            <div className="grid gap-8 pb-10 md:grid-cols-12 md:gap-6 md:pl-13">
-              <div className="md:col-span-4 md:col-start-2">
-                <p className="u-pretty max-w-sm text-[15px] leading-relaxed text-ash">{item.summary}</p>
-                <p className="u-mono mt-5 text-dim md:hidden">{item.period}</p>
-                {item.href ? (
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    data-cursor="label"
-                    data-cursor-label="Open"
-                    className="mt-5 inline-flex items-center gap-1.5 text-sm text-signal"
+      {/* Height is fixed to the tallest body and never changes. Focus moves by
+          fading the closed rows back, so the page never shifts under you. */}
+      <div className="relative overflow-hidden" style={reserved !== null ? { height: reserved } : undefined}>
+        <motion.div
+          ref={(node) => registerBody(item.id, node)}
+          className="pb-9 md:pl-11"
+          animate={{ opacity: isOpen ? 1 : 0.22, filter: isOpen ? "blur(0px)" : "blur(1.5px)" }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div className="grid gap-7 md:grid-cols-12 md:gap-5">
+            <div className="md:col-span-4">
+              <p className="u-pretty max-w-sm text-[14px] leading-relaxed text-ash">{item.summary}</p>
+              <p className="u-mono mt-4 text-dim md:hidden">{item.period}</p>
+              {item.href ? (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  data-cursor="hover"
+                  className="mt-4 inline-flex items-center gap-1.5 text-[13px] text-signal"
+                >
+                  <span className="u-link-underline">{item.hrefLabel}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                </a>
+              ) : null}
+            </div>
+
+            <div className="md:col-span-8">
+              <ul className="space-y-3">
+                {item.bullets.map((bullet) => (
+                  <li key={bullet} className="flex gap-3 text-[14px] leading-relaxed text-bone/90">
+                    <span className="mt-2.5 h-px w-3.5 shrink-0 bg-signal" />
+                    <span className="u-pretty">{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-6 flex flex-wrap gap-1.5">
+                {item.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-edge px-2.5 py-1 text-[11px] text-ash transition-colors duration-300 hover:border-signal/50 hover:text-bone"
                   >
-                    <span className="u-link-underline">{item.hrefLabel}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  </a>
-                ) : null}
-              </div>
-
-              <div className="md:col-span-7">
-                <ul className="space-y-3.5">
-                  {item.bullets.map((bullet, i) => (
-                    <motion.li
-                      key={bullet}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.12 + i * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                      className="flex gap-3.5 text-[15px] leading-relaxed text-bone/90"
-                    >
-                      <span className="mt-2.5 h-px w-4 shrink-0 bg-signal" />
-                      <span className="u-pretty">{bullet}</span>
-                    </motion.li>
-                  ))}
-                </ul>
-
-                <div className="mt-7 flex flex-wrap gap-2">
-                  {item.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full border border-edge px-3 py-1.5 text-xs text-ash transition-colors duration-300 hover:border-signal/50 hover:text-bone"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                    {tech}
+                  </span>
+                ))}
               </div>
             </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+          </div>
+        </motion.div>
+      </div>
     </div>
   );
 }

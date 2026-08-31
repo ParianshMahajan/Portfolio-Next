@@ -4,19 +4,18 @@ import { Download, FileText } from "lucide-react";
 import { profile } from "@/data/site";
 import { ActionLink } from "@/components/primitives/ActionLink";
 import { Reveal } from "@/components/primitives/Reveal";
-import { Marquee } from "@/components/primitives/Marquee";
 
 const contents = [
-  "Experience — Amazon, UQ × TIET",
-  "Projects — Budbak, Society Permissions",
-  "Achievements — SIH 2024, CodeChef, LeetCode",
-  "Position of Responsibility — CCS",
-  "Technical Skills — full breakdown",
+  "Experience at Amazon and UQ × TIET",
+  "Projects, from platform to infrastructure",
+  "Achievements: SIH 2024, CodeChef, LeetCode",
+  "Position of Responsibility at CCS",
+  "Technical skills, full breakdown",
 ];
 
 export function Resume() {
   return (
-    <section id="resume" className="relative scroll-mt-20 py-10 md:py-16">
+    <section id="resume" className="relative scroll-mt-20 py-8 md:py-12">
       <div className="u-container">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl border border-edge bg-ink">
@@ -38,25 +37,24 @@ export function Resume() {
               <div className="lg:col-span-7">
                 <div className="flex items-center gap-3">
                   <FileText className="h-4 w-4 text-signal" strokeWidth={1.75} />
-                  <span className="u-mono text-dim">Résumé — one page, updated 2026</span>
+                  <span className="u-mono text-dim">Résumé, one page, updated 2026</span>
                 </div>
-                <h2 className="u-display mt-6 text-[clamp(2rem,4.6vw,3.6rem)] text-bone">
+                <h2 className="u-display mt-5 text-[clamp(1.6rem,3.2vw,2.6rem)] text-bone">
                   Everything, condensed to a single page.
                 </h2>
                 <p className="u-pretty mt-5 max-w-lg text-[15px] leading-relaxed text-ash">
-                  The full record — experience, projects, achievements and the complete technical breakdown. Open it in
+                  The full record: experience, projects, achievements and the complete technical breakdown. Open it in
                   a tab or take the file with you.
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <ActionLink href={profile.resume} external variant="solid" cursorLabel="PDF">
+                  <ActionLink href={profile.resume} external variant="solid">
                     View résumé
                   </ActionLink>
                   <a
                     href={profile.resume}
                     download
-                    data-cursor="label"
-                    data-cursor-label="Save"
+                    data-cursor="hover"
                     className="inline-flex items-center gap-2 rounded-full border border-edge px-6 py-3.5 text-sm text-bone transition-colors duration-500 hover:border-signal hover:text-signal"
                   >
                     <Download className="h-4 w-4" strokeWidth={1.75} />
@@ -77,16 +75,6 @@ export function Resume() {
               </div>
             </div>
 
-            <div className="relative border-t border-edge">
-              <Marquee duration={34}>
-                {Array.from({ length: 8 }).map((_, index) => (
-                  <span key={index} className="flex items-center">
-                    <span className="u-mono px-5 py-2.5 text-dim">Available for full-time roles — 2026</span>
-                    <span className="h-1 w-1 rounded-full bg-signal/60" />
-                  </span>
-                ))}
-              </Marquee>
-            </div>
           </div>
         </Reveal>
       </div>

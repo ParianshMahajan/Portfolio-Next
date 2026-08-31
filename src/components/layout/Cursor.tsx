@@ -1,25 +1,26 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
+import { motion, useMotionValue, useSpring } from "motion/react";
 import { useFinePointer, useReducedMotion } from "@/hooks/useMediaFlags";
 
-type Mode = "default" | "hover" | "label";
-
 /**
- * Custom cursor: a hard dot that tracks 1:1 and a soft ring that lags behind it.
- * Any element can drive it declaratively:
- *   data-cursor="hover"                → ring expands
- *   data-cursor="label" data-cursor-label="Open"  → ring fills and carries a caption
- * Only mounts for fine pointers, and stands down entirely under reduced motion.
+ * Custom cursor: a hard dot that tracks 1:1 and a ring that lags behind it.
+ *
+ * Both blend with `mix-blend-mode: difference`, so the cursor inverts whatever
+ * it passes over: white on the dark ground, dark over the bone panels and
+ * screenshots. Carried over from the previous site, which did the same thing.
+ *
+ * The two layers are rendered as siblings with no positioned wrapper on
+ * purpose. A wrapper with a z-index would form a stacking context and the blend
+ * would only see the cursor itself rather than the page behind it.
  */
 export function Cursor() {
   const fine = useFinePointer();
   const reduced = useReducedMotion();
   const enabled = fine && !reduced;
 
-  const [mode, setMode] = useState<Mode>("default");
-  const [label, setLabel] = useState("");
+  const [hovering, setHovering] = useState(false);
   const [visible, setVisible] = useState(false);
   const [pressed, setPressed] = useState(false);
 
@@ -45,16 +46,8 @@ export function Cursor() {
       x.set(event.clientX);
       y.set(event.clientY);
       setVisible(true);
-
-      const target = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-cursor]");
-      if (!target) {
-        setMode("default");
-        setLabel("");
-        return;
-      }
-      const next = target.dataset.cursor as Mode;
-      setMode(next === "label" || next === "hover" ? next : "default");
-      setLabel(target.dataset.cursorLabel ?? "");
+      const target = event.target as HTMLElement | null;
+      setHovering(Boolean(target?.closest('[data-cursor="hover"], a, button, input')));
     };
 
     const onLeave = () => setVisible(false);
@@ -75,45 +68,27 @@ export function Cursor() {
 
   if (!enabled) return null;
 
-  const ringSize = mode === "label" ? 74 : mode === "hover" ? 56 : 30;
-
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-[999] hidden lg:block">
+    <>
       <motion.div
-        className="absolute top-0 left-0 grid place-items-center rounded-full border"
+        aria-hidden
+        className="pointer-events-none fixed top-0 left-0 z-[998] hidden rounded-full border border-white/70 mix-blend-difference lg:block"
         style={{ x: ringX, y: ringY, translateX: "-50%", translateY: "-50%" }}
         animate={{
-          width: ringSize,
-          height: ringSize,
+          width: hovering ? 56 : 30,
+          height: hovering ? 56 : 30,
           opacity: visible ? 1 : 0,
-          backgroundColor: mode === "label" ? "var(--color-signal)" : "rgba(255,77,31,0)",
-          borderColor: mode === "label" ? "rgba(255,77,31,0)" : "rgba(242,240,236,0.45)",
           scale: pressed ? 0.85 : 1,
         }}
         transition={{ type: "spring", stiffness: 420, damping: 32, mass: 0.6 }}
-      >
-        <AnimatePresence>
-          {mode === "label" && label ? (
-            <motion.span
-              key={label}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18 }}
-              className="u-mono text-[9px] font-medium text-void"
-            >
-              {label}
-            </motion.span>
-          ) : null}
-        </AnimatePresence>
-      </motion.div>
-
+      />
       <motion.div
-        className="absolute top-0 left-0 h-1.5 w-1.5 rounded-full bg-bone"
+        aria-hidden
+        className="pointer-events-none fixed top-0 left-0 z-[999] hidden h-2 w-2 rounded-full bg-white mix-blend-difference lg:block"
         style={{ x, y, translateX: "-50%", translateY: "-50%" }}
-        animate={{ opacity: visible && mode !== "label" ? 1 : 0, scale: mode === "hover" ? 0 : 1 }}
+        animate={{ opacity: visible ? 1 : 0, scale: hovering ? 0.45 : 1 }}
         transition={{ duration: 0.2 }}
       />
-    </div>
+    </>
   );
 }

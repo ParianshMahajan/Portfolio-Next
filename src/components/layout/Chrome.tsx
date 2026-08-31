@@ -1,24 +1,27 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
+import { usePathname, useRouter } from "next/navigation";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { nav, profile, socials } from "@/data/site";
 import { useActiveSection } from "@/hooks/useActiveSection";
-import { useLocalTime } from "@/hooks/useLocalTime";
 import { scrollToSection } from "./SmoothScroll";
 import { Monogram } from "./Monogram";
 import { cn } from "@/lib/utils";
 
-const SECTION_IDS = nav.map((item) => item.id);
+const SECTION_IDS = nav.filter((item) => !("href" in item)).map((item) => item.id);
 
 export function Chrome() {
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { scrollY, scrollYProgress } = useScroll();
-  const active = useActiveSection(SECTION_IDS);
-  const progress = useSpring(scrollYProgress, { stiffness: 160, damping: 30, mass: 0.3 });
+  const { scrollY } = useScroll();
+  const pathname = usePathname();
+  const router = useRouter();
+  const onHome = pathname === "/";
+  const sectionActive = useActiveSection(SECTION_IDS);
+  const active = onHome ? sectionActive : pathname.startsWith("/projects") ? "projects" : "";
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     const previous = scrollY.getPrevious() ?? 0;
@@ -41,9 +44,18 @@ export function Chrome() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const go = (id: string) => {
+  /** Sections scroll when we are already on the home page, otherwise we route to them. */
+  const go = (item: { id: string; href?: string }) => {
     setMenuOpen(false);
-    window.setTimeout(() => scrollToSection(id), menuOpen ? 380 : 0);
+    if (item.href) {
+      router.push(item.href);
+      return;
+    }
+    if (!onHome) {
+      router.push(item.id === "index" ? "/" : `/#${item.id}`);
+      return;
+    }
+    window.setTimeout(() => scrollToSection(item.id), menuOpen ? 380 : 0);
   };
 
   return (
@@ -56,27 +68,27 @@ export function Chrome() {
         animate={{ y: hidden ? "-110%" : "0%" }}
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="u-container flex h-[72px] items-center justify-between gap-6">
+        <div className="u-container flex h-[72px] items-center justify-between gap-4">
           <button
             type="button"
-            onClick={() => go("index")}
+            onClick={() => go({ id: "index" })}
             data-cursor="hover"
             className="group flex items-center gap-3 text-bone"
             aria-label="Back to top"
           >
             <Monogram className="h-5 transition-colors duration-500 group-hover:text-signal" />
-            <span className="u-mono hidden text-dim sm:inline">Pariansh Mahajan</span>
+            <span className="u-mono hidden whitespace-nowrap text-dim xl:inline">Pariansh Mahajan</span>
           </button>
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Sections">
+          <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Sections">
             {nav.slice(1).map((item) => (
               <button
                 key={item.id}
                 type="button"
-                onClick={() => go(item.id)}
+                onClick={() => go(item)}
                 data-cursor="hover"
                 className={cn(
-                  "group relative rounded-full px-3.5 py-2 text-[13px] transition-colors duration-300",
+                  "group relative rounded-full px-3 py-2 text-[12.5px] whitespace-nowrap transition-colors duration-300",
                   active === item.id ? "text-bone" : "text-dim hover:text-bone",
                 )}
               >
@@ -100,9 +112,8 @@ export function Chrome() {
               href={profile.resume}
               target="_blank"
               rel="noreferrer noopener"
-              data-cursor="label"
-              data-cursor-label="PDF"
-              className="hidden items-center gap-1.5 rounded-full border border-edge px-4 py-2 text-[13px] text-bone transition-colors duration-300 hover:border-signal hover:text-signal sm:inline-flex"
+              data-cursor="hover"
+              className="hidden shrink-0 items-center gap-1.5 rounded-full border border-edge px-4 py-2 text-[13px] whitespace-nowrap text-bone transition-colors duration-300 hover:border-signal hover:text-signal sm:inline-flex"
             >
               Résumé
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -113,27 +124,31 @@ export function Chrome() {
               data-cursor="hover"
               aria-expanded={menuOpen}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="grid h-10 w-10 place-items-center rounded-full border border-edge text-bone transition-colors duration-300 hover:border-signal hover:text-signal lg:hidden"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-edge text-bone transition-colors duration-300 hover:border-signal hover:text-signal xl:hidden"
             >
               {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
 
-        <motion.div className="h-px origin-left bg-signal" style={{ scaleX: progress }} />
       </motion.header>
 
       <AnimatePresence>{menuOpen ? <MobileMenu active={active} onNavigate={go} /> : null}</AnimatePresence>
 
-      <StatusBar />
     </>
   );
 }
 
-function MobileMenu({ active, onNavigate }: { active: string; onNavigate: (id: string) => void }) {
+function MobileMenu({
+  active,
+  onNavigate,
+}: {
+  active: string;
+  onNavigate: (item: { id: string; href?: string }) => void;
+}) {
   return (
     <motion.div
-      className="fixed inset-0 z-[190] flex flex-col bg-void pt-[72px] lg:hidden"
+      className="fixed inset-0 z-[190] flex flex-col bg-void pt-[72px] xl:hidden"
       initial={{ clipPath: "inset(0 0 100% 0)" }}
       animate={{ clipPath: "inset(0 0 0% 0)" }}
       exit={{ clipPath: "inset(0 0 100% 0)" }}
@@ -144,7 +159,7 @@ function MobileMenu({ active, onNavigate }: { active: string; onNavigate: (id: s
           <motion.button
             key={item.id}
             type="button"
-            onClick={() => onNavigate(item.id)}
+            onClick={() => onNavigate(item)}
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.18 + index * 0.05, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
@@ -181,42 +196,6 @@ function MobileMenu({ active, onNavigate }: { active: string; onNavigate: (id: s
           </a>
         ))}
       </motion.div>
-    </motion.div>
-  );
-}
-
-/** Persistent HUD. Held back until the hero is behind you so it never fights the ticker. */
-function StatusBar() {
-  const time = useLocalTime(profile.timezone);
-  const [shown, setShown] = useState(false);
-  const { scrollY } = useScroll();
-
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setShown(latest > window.innerHeight * 0.8);
-  });
-
-  return (
-    <motion.div
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-[150] hidden md:block"
-      initial={false}
-      animate={{ opacity: shown ? 1 : 0, y: shown ? 0 : 14 }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      aria-hidden={!shown}
-    >
-      <div className="u-container flex items-end justify-between pb-5">
-        <div className="pointer-events-auto flex items-center gap-2.5 rounded-full border border-edge bg-void/60 px-3.5 py-2 backdrop-blur-md">
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-70" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-signal" />
-          </span>
-          <span className="u-mono text-ash">{profile.availability}</span>
-        </div>
-        <div className="pointer-events-auto rounded-full border border-edge bg-void/60 px-3.5 py-2 backdrop-blur-md">
-          <span className="u-mono text-dim">
-            IST <span className="text-bone tabular-nums">{time ?? "--:--:--"}</span>
-          </span>
-        </div>
-      </div>
     </motion.div>
   );
 }

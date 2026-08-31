@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { heroRoles, heroTicker, profile } from "@/data/site";
 import { useIntro } from "@/components/layout/Intro";
 import { DotField } from "@/components/visuals/DotField";
+import { Wireframe } from "@/components/visuals/Wireframe";
 import { SplitText } from "@/components/primitives/SplitText";
 import { ActionLink } from "@/components/primitives/ActionLink";
 import { Marquee } from "@/components/primitives/Marquee";
@@ -66,8 +66,8 @@ export function Hero() {
       <motion.div className="u-container relative z-10 py-10" style={reduced ? undefined : { y: nameY }}>
         <h1 className="u-display u-fluid-hero text-bone">
           <SplitText text="Pariansh" by="char" immediate play={ready} delay={0.12} stagger={0.032} as="span" />
-          <span className="mt-1 flex items-center gap-[0.14em] md:mt-2">
-            <PortraitChip play={ready} />
+          <span className="mt-1 flex items-center md:mt-2">
+            <Wireframe play={ready} />
             <SplitText text="Mahajan" by="char" immediate play={ready} delay={0.3} stagger={0.032} as="span" />
           </span>
         </h1>
@@ -84,10 +84,10 @@ export function Hero() {
           </IntroLine>
 
           <IntroLine delay={0.76} play={ready} className="flex flex-wrap items-center gap-3 md:col-span-4 md:justify-end">
-            <ActionLink href="#work" variant="solid" cursorLabel="Work">
+            <ActionLink href="/projects" variant="solid">
               View work
             </ActionLink>
-            <ActionLink href={profile.resume} variant="outline" external cursorLabel="PDF">
+            <ActionLink href={profile.resume} variant="outline" external>
               Résumé
             </ActionLink>
           </IntroLine>
@@ -131,46 +131,6 @@ function IntroLine({
     >
       {children}
     </motion.div>
-  );
-}
-
-function PortraitChip({ play }: { play: boolean }) {
-  const reduced = useReducedMotion();
-
-  const media = (
-    <>
-      <Image
-        src={profile.portrait}
-        alt={`Portrait of ${profile.name}`}
-        fill
-        priority
-        sizes="200px"
-        className="scale-[1.15] object-cover object-[50%_26%] brightness-125 grayscale transition-[filter] duration-700 hover:grayscale-0"
-      />
-      <span aria-hidden className="absolute inset-0 bg-signal/10 mix-blend-color" />
-    </>
-  );
-
-  const shell = "relative inline-block h-[0.7em] w-[1.15em] shrink-0 overflow-hidden rounded-full border border-edge";
-
-  if (reduced) {
-    return (
-      <span className={shell} data-cursor="hover">
-        {media}
-      </span>
-    );
-  }
-
-  return (
-    <motion.span
-      className={shell}
-      initial={{ clipPath: "inset(0 100% 0 0)", opacity: 0 }}
-      animate={play ? { clipPath: "inset(0 0% 0 0)", opacity: 1 } : { clipPath: "inset(0 100% 0 0)", opacity: 0 }}
-      transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.45 }}
-      data-cursor="hover"
-    >
-      {media}
-    </motion.span>
   );
 }
 

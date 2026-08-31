@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { IconPlate } from "@/components/primitives/IconPlate";
 import { profile, socials } from "@/data/site";
 import { SectionHeader } from "@/components/primitives/SectionHeader";
 import { SplitText } from "@/components/primitives/SplitText";
@@ -15,9 +16,9 @@ const details = [
 
 export function Contact() {
   return (
-    <section id="contact" className="relative scroll-mt-20 pt-24 pb-10 md:pt-36">
+    <section id="contact" className="relative scroll-mt-20 pt-16 pb-10 md:pt-24">
       <div className="u-container">
-        <SectionHeader num="07" label="Contact" title="Say hello." />
+        <SectionHeader num="08" label="Contact" title="Say hello." />
 
         <div className="mt-14 md:mt-20">
           <SplitText
@@ -25,7 +26,7 @@ export function Contact() {
             text={"Got something that needs to\nscale, ship, or survive a\nMonday morning? Let's talk."}
             by="word"
             stagger={0.035}
-            className="u-display text-[clamp(1.9rem,5.4vw,4.6rem)] text-bone"
+            className="u-display text-[clamp(1.7rem,4.4vw,3.6rem)] text-bone"
           />
         </div>
 
@@ -34,8 +35,7 @@ export function Contact() {
           <Magnetic strength={0.08}>
             <a
               href={`mailto:${profile.email}`}
-              data-cursor="label"
-              data-cursor-label="Email"
+              data-cursor="hover"
               className="group relative flex items-center justify-between gap-6 overflow-hidden rounded-2xl border border-edge px-6 py-8 md:px-10 md:py-12"
             >
               <span
@@ -43,12 +43,12 @@ export function Contact() {
                 className="absolute inset-0 origin-bottom scale-y-0 bg-signal transition-transform duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
               />
               <span className="relative z-10 grid overflow-hidden">
-                <span className="u-display col-start-1 row-start-1 text-[clamp(1.35rem,4.2vw,3.2rem)] whitespace-nowrap text-bone transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-[110%]">
+                <span className="u-display col-start-1 row-start-1 text-[clamp(1.15rem,3.4vw,2.6rem)] whitespace-nowrap text-bone transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-[110%]">
                   {profile.email}
                 </span>
                 <span
                   aria-hidden
-                  className="u-display col-start-1 row-start-1 translate-y-[110%] text-[clamp(1.35rem,4.2vw,3.2rem)] whitespace-nowrap text-void transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0"
+                  className="u-display col-start-1 row-start-1 translate-y-[110%] text-[clamp(1.15rem,3.4vw,2.6rem)] whitespace-nowrap text-void transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0"
                 >
                   Write to me
                 </span>
@@ -100,15 +100,17 @@ export function Contact() {
                     href={social.href}
                     target="_blank"
                     rel="noreferrer noopener"
-                    data-cursor="label"
-                    data-cursor-label="Open"
+                    data-cursor="hover"
                     className="group flex items-center justify-between border-b border-edge py-4"
                   >
-                    <span className="flex items-baseline gap-4">
-                      <span className="text-base text-bone transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5">
-                        {social.label}
+                    <span className="flex items-center gap-3.5">
+                      <IconPlate src={social.icon} size="md" className="transition-transform duration-500 group-hover:scale-105" />
+                      <span className="flex flex-wrap items-baseline gap-x-3">
+                        <span className="text-base text-bone transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
+                          {social.label}
+                        </span>
+                        <span className="u-mono text-dim">{social.handle}</span>
                       </span>
-                      <span className="u-mono text-dim">{social.handle}</span>
                     </span>
                     <ArrowUpRight
                       className="h-4 w-4 text-dim transition-all duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal"

@@ -34,8 +34,8 @@ const siteUrl = "https://pariansh.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Pariansh Mahajan — Software Engineer",
-    template: "%s — Pariansh Mahajan",
+    default: "Pariansh Mahajan, Software Engineer",
+    template: "%s, Pariansh Mahajan",
   },
   description:
     "Software engineer working across backend, infrastructure and full stack. Payments infrastructure at Amazon, platforms serving 10,000+ users, and a 1st place at Smart India Hackathon 2024.",
@@ -54,14 +54,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    title: "Pariansh Mahajan — Software Engineer",
+    title: "Pariansh Mahajan, Software Engineer",
     description:
       "Backend, infrastructure and full stack. Payments infrastructure at Amazon, platforms serving 10,000+ users.",
     siteName: "Pariansh Mahajan",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pariansh Mahajan — Software Engineer",
+    title: "Pariansh Mahajan, Software Engineer",
     description:
       "Backend, infrastructure and full stack. Payments infrastructure at Amazon, platforms serving 10,000+ users.",
   },

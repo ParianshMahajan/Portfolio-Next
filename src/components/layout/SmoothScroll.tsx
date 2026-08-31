@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { useReducedMotion } from "@/hooks/useMediaFlags";
 
@@ -16,6 +17,7 @@ declare global {
  */
 export function SmoothScroll() {
   const reduced = useReducedMotion();
+  const pathname = usePathname();
 
   useEffect(() => {
     if (reduced) return;
@@ -25,9 +27,15 @@ export function SmoothScroll() {
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.6,
+      // Anything marked data-lenis-prevent keeps its own native scroll, which is
+      // what lets the project sidebar scroll instead of moving the page.
+      prevent: (node) => node.hasAttribute?.("data-lenis-prevent") ?? false,
     });
 
     window.__lenis = lenis;
+    // The intro may already be holding the page still when Lenis comes up.
+    if (document.documentElement.getAttribute("data-intro") === "active") lenis.stop();
+
     let frame = 0;
     const raf = (time: number) => {
       lenis.raf(time);
@@ -41,6 +49,18 @@ export function SmoothScroll() {
       delete window.__lenis;
     };
   }, [reduced]);
+
+  // Every navigation starts at the top. Without this the browser restores the
+  // previous scroll position and a fresh page opens already scrolled down.
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    window.__lenis?.stop();
+    window.scrollTo(0, 0);
+    window.__lenis?.scrollTo(0, { immediate: true });
+    window.__lenis?.start();
+  }, [pathname]);
 
   return null;
 }

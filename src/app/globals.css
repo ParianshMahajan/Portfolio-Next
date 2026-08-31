@@ -75,6 +75,15 @@
     background: var(--color-signal);
   }
 
+  /* Nothing scrolls while the intro curtain is up. Set as an attribute on the
+     root so the lock does not depend on effect ordering with Lenis. */
+  html[data-intro="active"],
+  html[data-intro="active"] body {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+    touch-action: none;
+  }
+
   /* Hide the OS cursor only when our custom one is live (fine pointers) */
   html[data-cursor="custom"],
   html[data-cursor="custom"] * {
@@ -85,7 +94,7 @@
 @layer utilities {
   .u-container {
     width: 100%;
-    max-width: 96rem;
+    max-width: 88rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
@@ -128,13 +137,13 @@
 
   /* Fluid clamp helpers used by the oversized editorial type */
   .u-fluid-hero {
-    font-size: clamp(3.1rem, 11.8vw, 13rem);
+    font-size: clamp(2.5rem, 8.7vw, 8.6rem);
   }
   .u-fluid-section {
-    font-size: clamp(2.4rem, 7.2vw, 7rem);
+    font-size: clamp(1.85rem, 4.4vw, 4rem);
   }
   .u-fluid-lead {
-    font-size: clamp(1.15rem, 2.1vw, 1.9rem);
+    font-size: clamp(1.05rem, 1.6vw, 1.5rem);
   }
 
   .u-mask-line {

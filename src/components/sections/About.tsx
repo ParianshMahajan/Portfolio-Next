@@ -12,8 +12,8 @@ import { useReducedMotion } from "@/hooks/useMediaFlags";
 const facts = [
   { label: "Education", value: education.degree, note: education.school },
   { label: "CGPA", value: education.cgpa, note: education.period },
-  { label: "Based in", value: "Patiala, India", note: "Open to relocation" },
-  { label: "Currently", value: profile.availability, note: "Full-time, 2026" },
+  { label: "Based in", value: "Bangalore, Karnataka", note: "India" },
+  { label: "Focus", value: "Backend & Infrastructure", note: "Full stack across the seam" },
 ];
 
 export function About() {
@@ -23,11 +23,11 @@ export function About() {
   const imageY = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
 
   return (
-    <section id="about" className="relative scroll-mt-20 py-24 md:py-36">
+    <section id="about" className="relative scroll-mt-20 py-16 md:py-24">
       <div className="u-container">
         <SectionHeader num="01" label="About" title="Engineer first, and stubborn about the details." />
 
-        <div className="mt-16 grid gap-14 md:mt-24 lg:grid-cols-12 lg:gap-16">
+        <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
             <ScrollText
               text={profile.intro}
@@ -41,7 +41,7 @@ export function About() {
                 interfaces people use every day, where a slow dashboard is a real cost to a real administrator.
               </p>
               <p>
-                Most of what I have built was not a side project — it was assigned, deployed, and then depended on.
+                Most of what I have built was not a side project. It was assigned, deployed, and then depended on.
                 Hostel allocation for ten thousand students. Grant proposals for three hundred professors. Payment
                 sessions in production. That constraint has shaped how I write software more than anything else.
               </p>
@@ -66,28 +66,31 @@ export function About() {
                   className="group relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-edge bg-slab"
                   data-cursor="hover"
                 >
-                  <motion.div className="absolute inset-[-6%]" style={reduced ? undefined : { y: imageY }}>
+                  <motion.div
+                    className="absolute inset-[-6%] transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                    style={reduced ? undefined : { y: imageY }}
+                  >
                     <Image
                       src={profile.portraitAlt}
                       alt={`${profile.name} portrait`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 40vw"
-                      className="object-cover object-[50%_18%] grayscale transition-[filter,transform] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] group-hover:grayscale-0"
+                      className="object-cover object-[50%_18%]"
                     />
                   </motion.div>
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void via-void/10 to-transparent" />
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
                     <span className="u-mono text-ash">{profile.name}</span>
-                    <span className="u-mono text-signal">IN · IST</span>
+                    <span className="u-mono text-signal">IN</span>
                   </div>
                 </div>
               </Reveal>
 
               <Reveal delay={0.08} className="mt-6 rounded-2xl border border-edge bg-ink p-6">
-                <span className="u-mono text-dim">Currently</span>
+                <span className="u-mono text-dim">Right now</span>
                 <p className="mt-3 text-[15px] leading-relaxed text-bone">
-                  Wrapping up a B.E. in Computer Science at Thapar Institute, fresh off six months building payments
-                  infrastructure at Amazon.
+                  Six months of payments infrastructure at Amazon behind me, and a B.E. in Computer Science from Thapar
+                  Institute closing out.
                 </p>
               </Reveal>
             </div>

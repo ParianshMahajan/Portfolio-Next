@@ -1,6 +1,7 @@
 /**
  * Single source of truth for every piece of content on the site.
- * All figures are taken verbatim from the resume / existing portfolio — nothing invented.
+ * Figures come from the résumé, the previous portfolio and the project docs.
+ * House style: no em dashes anywhere in user-facing copy.
  */
 
 export const profile = {
@@ -8,25 +9,23 @@ export const profile = {
   initials: "PM",
   role: "Software Engineer",
   discipline: "Backend · Infrastructure · Full Stack",
-  location: "Patiala, Punjab — India",
-  timezone: "Asia/Kolkata",
+  location: "Bangalore, Karnataka, India",
   email: "parianshm@gmail.com",
   phone: "+91 7876768113",
   resume: "/Pariansh-Mahajan-Resume.pdf",
   portrait: "/img/portrait.png",
   portraitAlt: "/img/portrait-alt.png",
   statement:
-    "I build systems that carry weight — payment services on greenfield AWS, container platforms, and role-heavy products that thousands of people actually log into every day.",
+    "I build systems that carry weight. Payment services on greenfield AWS, container platforms, and role heavy products that thousands of people log into every day.",
   intro:
-    "Software engineer working where product meets infrastructure. Most recently at Amazon Payments, where I owned a Tier-2 service migration onto greenfield AWS and shipped payment features to full production. Before that I was building platforms my university runs on.",
-  availability: "Open to full-time SDE roles — 2026",
+    "Software engineer working where product meets infrastructure. Most recently at Amazon Payments, where I owned a Tier 2 service migration onto greenfield AWS and shipped payment features to full production. Before that I was building the platforms my university runs on.",
 } as const;
 
 export const socials = [
-  { label: "GitHub", handle: "ParianshMahajan", href: "https://github.com/ParianshMahajan" },
-  { label: "LinkedIn", handle: "parianshmahajan", href: "https://www.linkedin.com/in/parianshmahajan/" },
-  { label: "LeetCode", handle: "ParianshMahajan", href: "https://leetcode.com/ParianshMahajan" },
-  { label: "Email", handle: "parianshm@gmail.com", href: "mailto:parianshm@gmail.com" },
+  { label: "GitHub", handle: "ParianshMahajan", href: "https://github.com/ParianshMahajan", icon: "/icons/github.svg" },
+  { label: "LinkedIn", handle: "parianshmahajan", href: "https://www.linkedin.com/in/parianshmahajan/", icon: "/icons/linkedin.svg" },
+  { label: "LeetCode", handle: "ParianshMahajan", href: "https://leetcode.com/ParianshMahajan", icon: "/icons/leetcode.svg" },
+  { label: "Email", handle: "parianshm@gmail.com", href: "mailto:parianshm@gmail.com", icon: "/icons/gmail.svg" },
 ] as const;
 
 export const nav = [
@@ -34,23 +33,33 @@ export const nav = [
   { id: "about", label: "About", num: "01" },
   { id: "experience", label: "Experience", num: "02" },
   { id: "work", label: "Work", num: "03" },
-  { id: "stack", label: "Stack", num: "04" },
-  { id: "impact", label: "Impact", num: "05" },
-  { id: "community", label: "Community", num: "06" },
-  { id: "contact", label: "Contact", num: "07" },
+  { id: "projects", label: "Projects", num: "04", href: "/projects" },
+  { id: "stack", label: "Stack", num: "05" },
+  { id: "impact", label: "Impact", num: "06" },
+  { id: "community", label: "Community", num: "07" },
+  { id: "contact", label: "Contact", num: "08" },
 ] as const;
 
-export const heroRoles = ["Backend Systems", "Cloud Infrastructure", "Full Stack", "Distributed Systems"] as const;
+export const heroRoles = [
+  "Backend Systems",
+  "Cloud Infrastructure",
+  "Distributed Systems",
+  "Applied GenAI",
+] as const;
 
 export const heroTicker = [
   "Amazon · Payments",
   "AWS CDK · ECS · VPC",
-  "Smart India Hackathon 2024 — 1st Place",
+  "Smart India Hackathon 2024, 1st Place",
   "750+ LeetCode Solved",
   "CGPA 9.18 / 10",
   "Next.js · Go · Java",
-  "Available for 2026",
+  "25 Projects Shipped",
 ] as const;
+
+/* ────────────────────────────────────────────────────────────
+   Experience
+   ──────────────────────────────────────────────────────────── */
 
 export type Experience = {
   id: string;
@@ -72,18 +81,18 @@ export const experience: Experience[] = [
     id: "amazon",
     company: "Amazon",
     role: "Software Development Engineer Intern",
-    team: "Payments — IN-PAYX",
+    team: "Payments",
     place: "Bengaluru, India",
-    period: "Jan 2026 — Jun 2026",
+    period: "Jan 2026 to Jun 2026",
     year: "2026",
     summary:
-      "Two parallel workstreams: a full infrastructure migration of a Tier-2 payments service onto greenfield AWS, and feature work shipped to 100% of production.",
+      "Two parallel workstreams over five and a half months: a full infrastructure migration of a Tier 2 payments service onto greenfield AWS, and feature work dialled to 100% of production.",
     bullets: [
-      "Owned migration of a Tier-2 payments service to greenfield AWS with zero-fork backward compatibility.",
-      "Containerized a legacy Java service and built production AWS CDK infrastructure — networking, security and CI/CD.",
-      "Drove migration adoption across dependent teams through design docs, onboarding wikis and on-call SOPs.",
+      "Owned migration of a Tier 2 payments service to greenfield AWS with zero fork backward compatibility.",
+      "Containerized a legacy Java service and built production AWS CDK infrastructure covering networking, security and CI/CD.",
+      "Drove migration adoption across dependent teams through design docs, onboarding wikis and on call SOPs.",
       "Shipped payment features to 100% production and fixed a critical bug impacting 20% of UPI payment sessions.",
-      "Evaluated implementation trade-offs for senior engineers, drove 20+ code reviews across 9+ codebases, and executed 5+ production deployments with zero escalations.",
+      "Evaluated implementation trade offs for senior engineers, drove 20+ code reviews across 9+ codebases, and executed 5+ production deployments with zero escalations.",
     ],
     stack: ["Java", "TypeScript", "AWS CDK", "ECS", "VPC", "Route 53", "DynamoDB", "Docker"],
   },
@@ -93,14 +102,14 @@ export const experience: Experience[] = [
     role: "Full Stack Developer",
     team: "UQ × TIET",
     place: "University of Queensland × TIET, Patiala",
-    period: "Jan 2025 — May 2025",
+    period: "Jan 2025 to May 2025",
     year: "2025",
     href: "https://dsai.thapar.edu/",
     hrefLabel: "dsai.thapar.edu",
     summary:
-      "Built the research collaboration portal behind the UQ–TIET Centre of Excellence, replacing a paper grant-proposal process for the whole faculty.",
+      "Built the research collaboration portal behind the UQ and TIET Centre of Excellence, replacing a paper grant proposal process for the entire faculty.",
     bullets: [
-      "Engineered the UQ–TIET research portal — role-based dashboards in Next.js, ISR caching and a modular design system.",
+      "Engineered the UQ and TIET research portal with role based dashboards in Next.js, ISR caching and a modular design system.",
       "Optimized grant proposals and expert evaluations for 300+ professors, reducing evaluation turnaround by 60%.",
     ],
     stack: ["Next.js", "Go", "MongoDB", "Groq", "ISR"],
@@ -111,16 +120,16 @@ export const experience: Experience[] = [
     role: "Joint Secretary",
     team: "TIET",
     place: "Patiala, India",
-    period: "2022 — 2025",
+    period: "2022 to 2025",
     year: "2022",
     href: "https://www.ccstiet.com/",
     hrefLabel: "ccstiet.com",
     summary:
-      "Three years through the ranks — Executive Member to Core to Joint Secretary — running the technical infrastructure for a 5,000-strong community.",
+      "Three years through the ranks, from Executive Member to Core to Joint Secretary, running the technical infrastructure for a 5,000 strong community.",
     bullets: [
-      "Directed a 130-member technical society with a 5,000+ community, mentoring 1,000+ students via DSA workshops, contests and hackathons.",
+      "Directed a 130 member technical society with a 5,000+ community, mentoring 1,000+ students via DSA workshops, contests and hackathons.",
       "Deployed 15+ web platforms on AWS using Nginx and Docker.",
-      "Mentored 3,500+ participants from 28 colleges for HackTU 6.0 in collaboration with MLH — managing technical infrastructure, online judging platforms and integrations supporting 5,000+ registrations.",
+      "Organised HackTU 6.0 in collaboration with MLH for 3,500+ participants from 28 colleges, running technical infrastructure, online judging and integrations that supported 5,000+ registrations.",
     ],
     stack: ["AWS", "Nginx", "Docker", "Next.js", "Node.js"],
   },
@@ -130,60 +139,155 @@ export const education = {
   school: "Thapar Institute of Engineering & Technology",
   degree: "B.E. Computer Science Engineering",
   place: "Patiala, India",
-  period: "2022 — 2026",
+  period: "2022 to 2026",
   cgpa: "9.18 / 10",
 } as const;
 
+/* ────────────────────────────────────────────────────────────
+   Projects
+   ──────────────────────────────────────────────────────────── */
+
+export type ProjectCategory = "platform" | "infra" | "ai" | "interactive" | "tooling" | "society";
+
+export const categories: { id: ProjectCategory; label: string; short: string }[] = [
+  { id: "platform", label: "Platform", short: "PLT" },
+  { id: "infra", label: "Infrastructure", short: "INF" },
+  { id: "ai", label: "AI / GenAI", short: "GEN" },
+  { id: "interactive", label: "Interactive", short: "INT" },
+  { id: "tooling", label: "Tooling", short: "TLS" },
+  { id: "society", label: "Society & Events", short: "SOC" },
+];
+
+export type AvailabilityState =
+  | "live"        // publicly reachable right now
+  | "seasonal"    // only stood up for a season: recruitment, a fest, a workshop run
+  | "event"       // built for one event and taken down after it
+  | "internal"    // internal to a company or the society, never public
+  | "competition" // built for a hackathon, never hosted
+  | "building"    // still in progress
+  | "offline";    // was deployed, no longer up
+
+export type Availability = { state: AvailabilityState; note: string };
+
 export type Project = {
   id: string;
-  index: string;
   name: string;
   subtitle: string;
   year: string;
-  role: string;
+  category: ProjectCategory;
+  org?: string;
+  /** One sentence, used on cards. */
   blurb: string;
-  detail: string;
+  /** How it is put together, and where the difficulty actually sits. Omitted where the code is not mine to describe. */
+  architecture?: string[];
+  /** What is in it. */
+  highlights: string[];
   metrics: { value: string; label: string }[];
   stack: string[];
   image?: string;
   href?: string;
   hrefLabel?: string;
-  featured: boolean;
-  accentNote?: string;
+  repo?: string;
+  availability: Availability;
+  featured?: number;
 };
 
 export const projects: Project[] = [
   {
-    id: "budbak",
-    index: "01",
-    name: "Budbak",
-    subtitle: "Context manager for AI assistants",
+    id: "naws-migration",
+    name: "Greenfield AWS Migration",
+    subtitle: "Tier 2 payments service, rebuilt on native AWS",
     year: "2026",
-    role: "Solo build · Amazon internal",
+    category: "infra",
+    org: "Amazon Payments",
     blurb:
-      "A desktop sidebar that gives AI assistants a memory that doesn't collapse — reusable knowledge buckets instead of one ever-growing context window.",
-    detail:
-      "Built as an internal tool while at Amazon. Chats get long, contexts bloat, and every assistant starts from zero. Budbak stores knowledge in named buckets and injects only what a conversation actually needs, across multiple assistants at once — plus real-time analysis of the running chat.",
-    metrics: [
-      { value: "3+", label: "AI assistants supported" },
-      { value: "100+", label: "chats de-bloated" },
-      { value: "8+", label: "teammates adopted" },
+      "A Tier 2 payments service lifted onto native AWS in a new region, without forking a single line of it.",
+    architecture: [
+      "Two CloudFormation stacks in **AWS CDK (TypeScript)**: DNS and certificates deploy first and export into the VPC stack that follows.",
+      "**VPC across 3 availability zones**, all subnets `PRIVATE_ISOLATED`. No NAT gateway, no internet gateway, roughly $300/month saved and a smaller attack surface.",
+      "AWS reached through **gateway and interface VPC endpoints** only, private DNS enabled, one security group allowing 443 from the VPC CIDR.",
+      "**NLB** in front of **ECS** tasks, **ACM** certificates with cross account **Route 53** delegation, flow logs to CloudWatch and S3.",
+      "Legacy **Java** service containerized into Docker, with runtime internals rewired for ECS: credential propagation through task roles, entrypoint patched at the Dockerfile layer.",
     ],
-    stack: ["Electron", "TypeScript", "SQLite", "LLMs"],
-    featured: true,
-    accentNote: "Internal tool — no public build",
+    highlights: [
+      "One codebase runs on both the legacy platform and native AWS. No fork, no divergence, no branch to reconcile.",
+      "Cross account DNS delegation designed from scratch with no existing pattern, then the IAM exposure it created resolved without weakening compliance.",
+      "**15 DynamoDB tables** globalised and **5 downstream services** reconnected before cutover.",
+      "Consumer testing onboarded, all activities validated, beta and production both complete with zero escalations.",
+      "Adoption driven across dependent teams through design docs, onboarding wikis and on call SOPs.",
+    ],
+    availability: {
+      state: "internal",
+      note: "Built inside Amazon on internal infrastructure. Nothing about it is publicly reachable.",
+    },
+    metrics: [
+      { value: "3 AZ", label: "isolated VPC" },
+      { value: "15", label: "tables globalised" },
+      { value: "0", label: "forks of the codebase" },
+    ],
+    stack: ["AWS CDK", "TypeScript", "Java", "ECS", "VPC", "Route 53", "ACM", "DynamoDB", "Docker"],
+    featured: 1,
+  },
+  {
+    id: "plotpatrol",
+    name: "PlotPatrol",
+    subtitle: "Catching construction that drifts from its approved plan",
+    year: "2024",
+    category: "ai",
+    org: "Smart India Hackathon 2024",
+    blurb:
+      "First place at Smart India Hackathon 2024: a sensing pipeline that reconstructs what a building actually is, then argues with the plan the municipality approved.",
+    architecture: [
+      "Four independent sensing passes fused into one 3D reconstruction, so no single sensor has to be right on its own.",
+      "Paired transmitter and receiver **drones** map interior structure through WiFi and RF behaviour where line of sight fails.",
+      "**LiDAR** point clouds and thermal imaging cover exterior geometry, street view passes fill the facade.",
+      "Satellite layer on **Sentinel 2** composites: **ResNet50** difference mapping plus **SSIM** analysis to score change between epochs.",
+      "Reconstructed geometry registered against the council's approved **CAD** plans, so output is a ranked deviation list rather than a raw diff.",
+    ],
+    highlights: [
+      "Won **Smart India Hackathon 2024** on problem statement PS1618, at national level.",
+      "Turns a manual on foot audit into a desk review with evidence attached.",
+      "Detects vertical growth and footprint expansion that satellite imagery alone would miss.",
+      "Built on **Python**, **TensorFlow**, **Keras**, **OpenCV** and **Google Earth Engine**.",
+    ],
+    availability: {
+      state: "competition",
+      note: "Built for Smart India Hackathon 2024 and never hosted. It won the national round as a working prototype.",
+    },
+    metrics: [
+      { value: "1st", label: "national, SIH 2024" },
+      { value: "PS1618", label: "problem statement" },
+      { value: "4", label: "sensing modalities" },
+    ],
+    stack: ["Python", "TensorFlow", "Keras", "OpenCV", "Google Earth Engine", "Sentinel 2", "LiDAR"],
+    featured: 2,
   },
   {
     id: "hosmas",
-    index: "02",
     name: "HOSMAS",
-    subtitle: "Hostel management system",
+    subtitle: "Hostel management for an entire campus",
     year: "2025",
-    role: "Lead developer · Assigned by the Dean",
+    category: "platform",
+    org: "Assigned by the TIET Dean",
     blurb:
-      "The system every hostel resident on campus logs into — allocation, mess, laundry, leave and cleaning, all under one role-aware roof.",
-    detail:
-      "Room allocation runs dynamically on CGPA and student preference with an integrated payment gateway. Four distinct dashboards sit on top of 10–12 roles spanning students, wardens and administrators, with OAuth authentication and a Go service layer behind a Next.js front end.",
+      "The system every hostel resident on campus logs into: allocation, mess, laundry, leave and cleaning, all under one role aware roof.",
+    architecture: [
+      "**Next.js** front end over a **Go** service layer, **PostgreSQL** for state and **Redis** for the read paths that spike during allocation week.",
+      "**10 to 12 roles** across students, wardens and administrators, surfaced through **four separate dashboards** rather than one page with hidden buttons.",
+      "Allocation is a scored assignment problem: CGPA weighted against stated preference, settled through an integrated payment gateway in the same transaction.",
+      "Containerized with **Docker** and orchestrated on **Kubernetes** so the allocation window can be scaled up and back down.",
+      "**OAuth** authentication, with **Three.js** used for the hostel and room visualisation.",
+    ],
+    highlights: [
+      "Assigned directly by the TIET Dean and still in production.",
+      "Laundry, mess, leave and cleaning workflows digitised end to end, with automated reminders and durable records.",
+      "Four dashboards, each scoped to what that role can actually act on.",
+      "Handles the concurrent load of an entire campus applying in the same window.",
+    ],
+    availability: {
+      state: "live",
+      note: "In production for the campus and reachable now.",
+    },
     metrics: [
       { value: "10K+", label: "live users" },
       { value: "12", label: "user roles" },
@@ -193,133 +297,728 @@ export const projects: Project[] = [
     image: "/projects/hosmas.png",
     href: "https://hosmas.ccstiet.com/",
     hrefLabel: "hosmas.ccstiet.com",
-    featured: true,
+    featured: 3,
   },
   {
     id: "dsai",
-    index: "03",
     name: "DSAI Portal",
-    subtitle: "UQ × TIET Centre of Excellence",
+    subtitle: "Research collaboration for a joint Centre of Excellence",
     year: "2025",
-    role: "Full stack developer",
+    category: "platform",
+    org: "University of Queensland × TIET",
     blurb:
-      "A research collaboration portal for a joint Centre of Excellence with the University of Queensland — proposals, grants and expert evaluation, paperless.",
-    detail:
-      "Three dashboards across six roles, a custom PDF generator, dynamic form creation and an integrated AI assistant on Groq. ISR caching keeps the heavy proposal listings instant, and the tracking system replaced a paper trail that used to sit on desks for weeks.",
+      "Proposals, grants and expert evaluation for a Centre of Excellence run jointly with the University of Queensland, moved off paper entirely.",
+    architecture: [
+      "**Next.js** with **ISR caching** on the proposal listings, so faculty wide reads stay instant instead of re-querying on every visit.",
+      "**Go** services behind it, **MongoDB** for proposal and evaluation state.",
+      "**Six roles across three dashboards**, with controlled visibility on every proposal at every stage.",
+      "Dynamic form builder plus a custom **PDF generator**, so a new proposal type needs configuration rather than a deploy.",
+      "Assistant layer on **Groq** for guidance through the grant and evaluation workflow.",
+    ],
+    highlights: [
+      "Serves **300+ professors** across the joint UQ and TIET centre.",
+      "Cut evaluation turnaround by **60%** against the paper process it replaced.",
+      "Replaced a trail of physical forms that used to sit on desks for weeks.",
+      "Built for international collaboration, with institutions outside TIET in scope from the start.",
+    ],
+    availability: {
+      state: "live",
+      note: "In production for the Centre of Excellence and reachable now.",
+    },
     metrics: [
       { value: "300+", label: "professors served" },
       { value: "60%", label: "faster evaluations" },
       { value: "6", label: "roles, 3 dashboards" },
     ],
-    stack: ["Next.js", "Go", "MongoDB", "Groq", "LLM"],
+    stack: ["Next.js", "Go", "MongoDB", "Groq", "LLM", "ISR"],
     image: "/projects/dsai.png",
     href: "https://dsai.thapar.edu/",
     hrefLabel: "dsai.thapar.edu",
-    featured: true,
+    featured: 4,
   },
   {
-    id: "sitesync",
-    index: "04",
-    name: "SiteSync",
-    subtitle: "Deployment automation on your own VM",
-    year: "2024",
-    role: "Solo build",
+    id: "budbak",
+    name: "Budbak",
+    subtitle: "Context manager for AI assistants",
+    year: "2026",
+    category: "ai",
+    org: "Amazon internal",
     blurb:
-      "Vercel-style one-click deploys, except the VM is yours and you keep every file permission. Six minutes of manual config compressed into twelve seconds.",
-    detail:
-      "Automated site deployment with Cloudflare DNS auto-provisioning, a Jenkins CI/CD pipeline, live error monitoring, one-click rollback and multi-site management on a single machine — the parts that managed hosts abstract away, handed back to you.",
-    metrics: [
-      { value: "6 min → 12 s", label: "config time" },
-      { value: "70%", label: "faster deployments" },
-      { value: "1-click", label: "rollback & teardown" },
+      "A desktop sidebar that gives AI assistants a memory that does not collapse: reusable knowledge buckets instead of one ever growing context window.",
+    architecture: [
+      "**Electron** shell in **TypeScript**, with **SQLite** as the local store so nothing leaves the machine.",
+      "Knowledge is authored once into named buckets and reused across assistants, rather than re-pasted per conversation.",
+      "Selective context injection picks only the buckets a given turn needs, which is what keeps prompts small.",
+      "Real time analysis of the running conversation decides what is worth injecting next.",
+      "Adapter layer so the same buckets serve **3+ different assistants**.",
     ],
-    stack: ["Next.js", "Node.js", "Jenkins", "Nginx", "Docker", "Kubernetes", "AWS", "Bash"],
-    image: "/projects/sitesync.png",
-    href: "https://sitesync.pariansh.com/",
-    hrefLabel: "sitesync.pariansh.com",
-    featured: true,
+    highlights: [
+      "Solved context window bloat across **100+ chats**.",
+      "Adopted by **8+ teammates** and presented at internal AI meetups.",
+      "Built as an internal tool while at Amazon, so there is no public build.",
+    ],
+    availability: {
+      state: "internal",
+      note: "Built inside Amazon as an internal tool. No public build.",
+    },
+    metrics: [
+      { value: "3+", label: "assistants supported" },
+      { value: "100+", label: "chats de-bloated" },
+      { value: "8+", label: "teammates adopted" },
+    ],
+    stack: ["Electron", "TypeScript", "SQLite", "LLM APIs"],
+    featured: 5,
   },
   {
     id: "society-permissions",
-    index: "05",
     name: "Society Permissions",
     subtitle: "Campus approvals platform",
     year: "2024",
-    role: "Lead developer · Official TIET project",
+    category: "platform",
+    org: "Official TIET project",
     blurb:
       "Every room booking, event and club approval at the university runs through here. Paperwork down to 4% of what it was.",
-    detail:
-      "A dynamic multi-role permission engine covering roughly ten roles across club position-holders and administration, with real-time status notifications, historical audit logs and front-end hydration tuned with intelligent caching. Still in production with the TIET administration.",
+    architecture: [
+      "**Next.js 13** front end over a **Django** backend on **PostgreSQL**, containerized with **Docker** and shipped through **Jenkins**.",
+      "Dynamic multi role permission engine covering roughly **ten roles**, from club position holders up to administration.",
+      "Approval chains are data, not code, so a new society or a new approver is a configuration change.",
+      "Hydration tuned with intelligent caching to keep the dashboards fast under real load.",
+    ],
+    highlights: [
+      "**4,000+ users** and **99.9% uptime**, still running with the TIET administration.",
+      "Real time status notifications, so requests stop disappearing into an inbox.",
+      "Historical records and audit logs kept on every request for transparency.",
+      "Cut the college's club finance paperwork to **4%** of its previous volume.",
+    ],
+    availability: {
+      state: "live",
+      note: "Still the live permissions system for the TIET administration.",
+    },
     metrics: [
       { value: "4,000+", label: "users" },
       { value: "99.9%", label: "uptime" },
-      { value: "4%", label: "paperwork remaining" },
+      { value: "4%", label: "paperwork left" },
     ],
     stack: ["Next.js 13", "Django", "PostgreSQL", "Material UI", "Docker", "Jenkins"],
     image: "/projects/scperm.png",
     href: "https://society-permissions.thapar.edu/",
     hrefLabel: "society-permissions.thapar.edu",
-    featured: true,
+  },
+  {
+    id: "sitesync",
+    name: "SiteSync",
+    subtitle: "Deployment automation on your own VM",
+    year: "2024",
+    category: "infra",
+    blurb:
+      "One click deploys with the managed host experience, except the VM is yours and you keep every file permission.",
+    architecture: [
+      "**Next.js** control panel over a **Node.js** orchestrator that drives **Bash** provisioning on the target VM.",
+      "**Jenkins** pipeline handles build, test and deploy, with a rollback path to any previous version.",
+      "**Nginx** reverse proxy configured per site, so several sites and APIs coexist on one machine.",
+      "**Cloudflare** DNS records created and torn down automatically, no console visit required.",
+      "**Docker** and **Kubernetes** underneath for isolation between hosted sites.",
+    ],
+    highlights: [
+      "Manual configuration time cut from around **6 minutes to 12 seconds**.",
+      "**70% faster** deployments overall.",
+      "One click to bring a site up, roll it back, or remove it entirely.",
+      "Error monitoring and logging wired in so failures surface immediately rather than on the next visit.",
+    ],
+    availability: {
+      state: "offline",
+      note: "The demo deployment is no longer up. The tool itself runs on a personal VM.",
+    },
+    metrics: [
+      { value: "6 min to 12 s", label: "config time" },
+      { value: "70%", label: "faster deploys" },
+      { value: "1 click", label: "rollback" },
+    ],
+    stack: ["Next.js", "Node.js", "Jenkins", "Nginx", "Docker", "Kubernetes", "AWS", "Bash"],
+    image: "/projects/sitesync.png",
+    href: "https://sitesync.pariansh.com/",
+    hrefLabel: "sitesync.pariansh.com",
+    repo: "https://github.com/ParianshMahajan/SiteSync",
+  },
+  {
+    id: "saturnalia-platform",
+    name: "Saturnalia Platform",
+    subtitle: "Festival backend carrying registrations, orders and payments",
+    year: "2025",
+    category: "platform",
+    org: "Saturnalia, Thapar's techno-cultural fest · three editions",
+    blurb:
+      "The API behind the campus festival: registrations, teams, events, merch orders and payments, with one transaction often settling four different things at once.",
+    architecture: [
+      "**Express** in **TypeScript** on the **Bun** runtime, with **PostgreSQL** behind it.",
+      "Transactional mail is written into an **outbox collection** that a separate worker drains, so a mail provider going down never blocks a payment.",
+      "**Cloudflare R2** for uploads, **Easebuzz** for payments.",
+      "Payment reconciliation is **idempotent by construction**, so a replayed webhook can never double settle an order.",
+      "One transaction can resolve a registration, an accommodation slot, a food pass and a merch order at the same time.",
+      "**Eight tiered LRU caches** in front of the hottest read paths.",
+      "Dual deployment targets: **Kubernetes** for the festival window, Compose for everything else.",
+    ],
+    highlights: [
+      "Carries the whole festival's registration and commerce load in a single window.",
+      "Webhook replay and retry handled safely rather than reconciled by hand afterwards.",
+      "Cache tiers keep the catalogue and event listings off the database under peak traffic.",
+    ],
+    availability: {
+      state: "seasonal",
+      note: "Saturnalia is Thapar's techno-cultural fest. The stack is only stood up for the fest window each year.",
+    },
+    metrics: [
+      { value: "8", label: "tiered caches" },
+      { value: "4 in 1", label: "settlement per payment" },
+    ],
+    stack: ["TypeScript", "Express", "Bun", "PostgreSQL", "Kubernetes", "Docker"],
+  },
+  {
+    id: "saturnalia-admin",
+    name: "Saturnalia Admin Console",
+    subtitle: "Back office for running a festival live",
+    year: "2025",
+    category: "platform",
+    org: "Saturnalia · three editions",
+    blurb:
+      "Twenty routes of operational control over the festival: events, registrations, transactions, coupons, merch, accommodation and bulk comms.",
+    architecture: [
+      "**React 19** on **Vite**, sitting over the **Firebase** backed platform.",
+      "**Twenty routes** covering the full operational surface, built for people running an event live rather than reading it afterwards.",
+      "Venue placement happens on **Google Maps** rather than by typing coordinates.",
+      "CSV export with a field picker on every dataset, so ops pull exactly the columns they need.",
+    ],
+    highlights: [
+      "Seven operational domains managed from one console.",
+      "Bulk communication tooling wired directly into the same registration data.",
+      "Coupon and discount management separated from the catalogue.",
+    ],
+    availability: {
+      state: "seasonal",
+      note: "Runs alongside the platform, live only while the fest is on.",
+    },
+    metrics: [
+      { value: "20", label: "operational routes" },
+      { value: "7", label: "domains managed" },
+    ],
+    stack: ["React 19", "Vite", "Firebase", "Google Maps", "TypeScript"],
+  },
+  {
+    id: "ccs-auth",
+    name: "CCS Auth",
+    subtitle: "Single sign on for every society portal",
+    year: "2025",
+    category: "platform",
+    org: "Creative Computing Society",
+    blurb:
+      "OAuth2 style single sign on across the society's portals, with the authorization code exchange written by hand rather than pulled from a library.",
+    architecture: [
+      "**Node.js** and **Express** on **MongoDB**, with server rendered consent pages and a separate **React** admin console.",
+      "Google is the only identity source, behind a **hand rolled authorization code exchange** rather than a drop in library.",
+      "Each client registers against a **whitelist of redirect URLs**, so an open redirect cannot be introduced by a portal.",
+      "**Per client JWT issuance** with **crypto-js** encrypted payloads, so one compromised portal cannot mint credentials for the others.",
+      "The full exchange is hand written: build the consent URL, take the code back, exchange it, fetch the profile.",
+    ],
+    highlights: [
+      "One identity across every society portal, from the merch store to the exam system, for a **5,000+ community**.",
+      "Consent screen shows exactly which scopes a client is asking for.",
+      "Admin console for registering and revoking clients without a deploy.",
+    ],
+    availability: {
+      state: "internal",
+      note: "Internal identity service for the society's portals. Not a public product.",
+    },
+    metrics: [
+      { value: "1", label: "identity source" },
+      { value: "n", label: "portals unified" },
+    ],
+    stack: ["Node.js", "Express", "MongoDB", "JWT", "EJS", "React"],
   },
   {
     id: "raptus",
-    index: "06",
     name: "Raptus",
-    subtitle: "3D cryptic hunt portal",
+    subtitle: "3D escape room capture the flag",
     year: "2024",
-    role: "Solo build",
+    category: "interactive",
+    org: "Creative Computing Society",
     blurb:
-      "A cryptic hunt played inside a real-time 3D world — built for the society's flagship event and hammered by 600+ players at once.",
-    detail:
-      "Three.js scenes wired to a Node backend with real-time interactions, live leaderboards and progressive puzzle unlocks. The whole thing had to survive a traffic spike concentrated into a single evening.",
+      "A capture the flag competition staged as a set of 3D escape rooms in the browser, with a live leaderboard and no proctoring at all.",
+    architecture: [
+      "**React Three Fiber** rendering over **Three.js**, playable straight from a browser with no install.",
+      "**MERN** backend holding challenge state, with **Socket.IO** driving the live leaderboard.",
+      "Proctoring deliberately left out. Instead each team draws a **randomised subset of challenges** with hints placed randomly inside the rooms.",
+      "Randomisation is the anti cheat: a shared answer is worth nothing to anyone else.",
+    ],
+    highlights: [
+      "**600+ players** through a single evening.",
+      "Held up against traffic concentrated into one event window.",
+      "Live standings updated over websockets throughout.",
+    ],
+    availability: {
+      state: "event",
+      note: "An event game run by the society. It goes up for the event and comes down after.",
+    },
     metrics: [
       { value: "600+", label: "players" },
-      { value: "3D", label: "real-time scenes" },
+      { value: "0", label: "proctoring required" },
     ],
-    stack: ["React", "Three.js", "Node.js", "MongoDB"],
+    stack: ["React", "React Three Fiber", "Three.js", "Node.js", "MongoDB", "Socket.IO"],
     image: "/projects/raptus.png",
     href: "https://raptus.ccstiet.com",
     hrefLabel: "raptus.ccstiet.com",
-    featured: false,
+  },
+  {
+    id: "mirage",
+    name: "Mirage",
+    subtitle: "Campus wide AR treasure hunt",
+    year: "2024",
+    category: "interactive",
+    org: "Creative Computing Society",
+    blurb:
+      "A geolocated augmented reality treasure hunt played across the whole campus, with the phone and the organiser desk served from the same codebase.",
+    architecture: [
+      "Written in **PHP** with its own **autoloader and database layer** rather than a framework.",
+      "**User agent detection** splits the experience: phones land in an AR camera view, desktops land in the organiser dashboard.",
+      "**AR.js** and **A-Frame** anchor the AR content to real **GPS coordinates**.",
+      "**MySQL** holds team state, clue allocation and the leaderboard.",
+    ],
+    highlights: [
+      "Playfield is the entire campus, not a screen.",
+      "Admin console for question allocation, team management and map authoring.",
+      "Two completely different surfaces served from one codebase.",
+    ],
+    availability: {
+      state: "event",
+      note: "An event game run by the society, live only for the hunt itself.",
+    },
+    metrics: [
+      { value: "Campus", label: "scale playfield" },
+      { value: "2", label: "surfaces, one codebase" },
+    ],
+    stack: ["PHP", "AR.js", "A-Frame", "MySQL", "Geolocation"],
+  },
+  {
+    id: "syrinx",
+    name: "Syrinx",
+    subtitle: "Browser game portal with a hand written engine loader",
+    year: "2024",
+    category: "interactive",
+    org: "Creative Computing Society",
+    blurb:
+      "A game portal for the society whose real engineering sits in the loader: a React wrapper around the Godot HTML5 engine with its own progress UI.",
+    architecture: [
+      "**React** wrapper around the **Godot** HTML5 runtime, with a hand written progress UI in place of the default splash.",
+      "Godot's web export needs **cross origin isolation headers**, handled through host and build level rewrites the platform does not set by default.",
+      "**24 MB level packs** streamed from a **DigitalOcean Spaces** CDN behind cookie based auth, so the download happens once.",
+      "**WebAssembly** target, meaning the game runs at native-ish speed in the browser.",
+    ],
+    highlights: [
+      "No install, no plugin, no download step for the player.",
+      "Persistent leaderboard across sessions.",
+      "The loader is the artefact: everything hard about shipping a game engine to the web lives in it.",
+    ],
+    availability: {
+      state: "event",
+      note: "A society event portal, up for the event window.",
+    },
+    metrics: [
+      { value: "24 MB", label: "streamed level packs" },
+      { value: "WASM", label: "engine target" },
+    ],
+    stack: ["React", "Godot", "WebAssembly", "DigitalOcean Spaces", "Vite"],
+  },
+  {
+    id: "hacktu",
+    name: "HackTU 6.0",
+    subtitle: "Thapar's flagship hackathon, with MLH",
+    year: "2024",
+    category: "society",
+    org: "Creative Computing Society × MLH",
+    blurb:
+      "The university's flagship hackathon, run with Major League Hacking. Registration, judging, infrastructure and event operations at full scale.",
+    architecture: [
+      "Registration funnel, online judging platform and the integrations between them, all run on **AWS** behind **Nginx** with **Docker**.",
+      "**Node.js** and **MongoDB** carrying registration and team state through the event window.",
+      "Judging platform had to stay available for the duration, with no maintenance window available.",
+    ],
+    highlights: [
+      "**5,000+ registrations** processed end to end.",
+      "**3,500+ participants** mentored across **28 colleges**.",
+      "Run in collaboration with **MLH**.",
+      "Sponsorship, operations and event logistics alongside the technical stack.",
+    ],
+    availability: {
+      state: "event",
+      note: "The hackathon's own platform, live for the event and its registration window.",
+    },
+    metrics: [
+      { value: "5,000+", label: "registrations" },
+      { value: "3,500+", label: "participants" },
+      { value: "28", label: "colleges" },
+    ],
+    stack: ["Node.js", "MongoDB", "AWS", "Nginx", "Docker"],
+  },
+  {
+    id: "helix-backend",
+    name: "Helix Registration & Mail",
+    subtitle: "The backend behind a full season of events",
+    year: "2023",
+    category: "infra",
+    org: "Creative Computing Society",
+    blurb:
+      "One backend carrying registration, the check in desk and every mail out for an entire season of society events.",
+    architecture: [
+      "**Node.js** and **Express** with **seven Mongoose models** covering registration, submission, shortlisting and check in.",
+      "One stack served **four separate events**: HackTU, Helix, Vortex and the competitive programming contests.",
+      "Comms calendar with **fifteen HTML templates** on a schedule, delivered through **Nodemailer** with throttling to stay inside sending limits.",
+      "**QR based check in** at the desk on event day, reading against the same registration records.",
+    ],
+    highlights: [
+      "Idea submission with validation, then shortlisting, in the same pipeline as registration.",
+      "Spreadsheet import and export for organisers who work in sheets.",
+      "Retired once the season ended, having run without a rewrite.",
+    ],
+    availability: {
+      state: "event",
+      note: "Ran the registration and comms for one season of society events, then stood down.",
+    },
+    metrics: [
+      { value: "4", label: "events on one stack" },
+      { value: "15", label: "mail templates" },
+    ],
+    stack: ["Node.js", "Express", "Mongoose", "MongoDB", "Nodemailer"],
+  },
+  {
+    id: "sat-mailer",
+    name: "Sat Mailer",
+    subtitle: "Unattended mail worker for the festival stack",
+    year: "2025",
+    category: "infra",
+    org: "Creative Computing Society",
+    blurb:
+      "A small worker that does one job properly: drain a mail queue, forever, without anyone watching it.",
+    architecture: [
+      "**Node.js** worker using **firebase-admin** to poll a **Firestore** queue every few seconds.",
+      "Each pending document is sent through **Nodemailer**, then marked in the same pass.",
+      "Failures retry on **capped exponential backoff**, so a provider blip degrades instead of losing mail.",
+      "Structured **pino** logs to stdout and to file, shipped as its own **Docker** service.",
+      "Runs unattended for the whole festival window with no operator.",
+    ],
+    highlights: [
+      "A provider outage delays confirmations rather than dropping them.",
+      "Decoupled from the platform, so a mail failure never blocks a payment.",
+    ],
+    availability: {
+      state: "internal",
+      note: "A worker inside the festival stack. There is nothing to visit.",
+    },
+    metrics: [
+      { value: "24/7", label: "unattended" },
+      { value: "Backoff", label: "capped retry" },
+    ],
+    stack: ["Node.js", "Firebase Admin", "Firestore", "Nodemailer"],
+  },
+  {
+    id: "codeboard",
+    name: "Codeboard",
+    subtitle: "Competitive programming leaderboard",
+    year: "2024",
+    category: "tooling",
+    org: "Creative Computing Society",
+    blurb:
+      "A society wide leaderboard that scrapes every member's competitive programming profile on a schedule and rebuilds the standings.",
+    architecture: [
+      "**Django REST** on **PostgreSQL**, with **Celery** and a **Redis** broker doing the work off the request path.",
+      "A **beat schedule fans out one scrape task per member every two minutes**, rather than one long serial job.",
+      "Results are **chained into a single leaderboard rebuild**, so standings are never assembled from partial data.",
+      "**React** front end reading the materialised standings.",
+    ],
+    highlights: [
+      "Standings are at most two minutes stale.",
+      "One slow or failing profile cannot stall the whole refresh.",
+      "Made practice visible, which is most of why people kept at it.",
+    ],
+    availability: {
+      state: "seasonal",
+      note: "A society internal tool, brought up for contest and workshop seasons.",
+    },
+    metrics: [
+      { value: "2 min", label: "refresh cadence" },
+      { value: "1 task", label: "per member" },
+    ],
+    stack: ["Django", "Celery", "Redis", "PostgreSQL", "React"],
+  },
+  {
+    id: "ccs-exam",
+    name: "CCS Examination Portal",
+    subtitle: "Online assessment where the hard part is anti cheat",
+    year: "2023",
+    category: "tooling",
+    org: "Creative Computing Society",
+    blurb:
+      "An examination platform for society recruitment where delivering the questions was the easy half. Stopping people cheating was the project.",
+    architecture: [
+      "**Django REST** on **PostgreSQL** with a **React** client, plus a **separate face recognition service** in Python.",
+      "**Tab switch detection** with three strike audit trails written server side, not trusted to the client.",
+      "**Webcam capture every 60 seconds** through the exam window, stored against the attempt.",
+      "**Randomised question draws per candidate**, so two people sitting together see different papers.",
+      "Face service verified candidates against registered photos, handling **936 encodings across 2,000 candidates**.",
+    ],
+    highlights: [
+      "Ran recruitment for the society at full intake scale.",
+      "Every anti cheat signal is auditable after the fact, not just enforced live.",
+      "Identity verification separated into its own service so the exam path stays fast.",
+    ],
+    availability: {
+      state: "seasonal",
+      note: "Stood up for each recruitment cycle, then taken down.",
+    },
+    metrics: [
+      { value: "2,000", label: "candidates" },
+      { value: "936", label: "face encodings" },
+      { value: "60 s", label: "capture cadence" },
+    ],
+    stack: ["Django", "DRF", "PostgreSQL", "React", "face_recognition", "Python"],
+  },
+  {
+    id: "paper-checker",
+    name: "Paper Checker",
+    subtitle: "Grading handwritten exam papers with an LLM",
+    year: "2026",
+    category: "ai",
+    blurb:
+      "Teachers upload the question paper, the answer key and a stack of scanned sheets. Evaluation comes back question by question.",
+    architecture: [
+      "**Gemini** doing the evaluation against an uploaded answer key, on **scanned handwritten** sheets rather than typed submissions.",
+      "**Four roles** behind cookie based JWT auth, each with a different view of the same result set.",
+      "Results persist past the grading session, so teacher, admin and student all read from one record.",
+      "**Node.js** and **React**, with document processing in front of the model call.",
+    ],
+    highlights: [
+      "Question wise marks rather than a single total.",
+      "Handles the variation in handwriting quality that makes this hard.",
+      "Currently in build.",
+    ],
+    availability: {
+      state: "building",
+      note: "Still being built. No public deployment yet.",
+    },
+    metrics: [
+      { value: "4", label: "roles" },
+      { value: "Per Q", label: "evaluation granularity" },
+    ],
+    stack: ["Gemini", "LLM APIs", "Document Processing", "Node.js", "React"],
+  },
+  {
+    id: "zonex",
+    name: "ZoneX Layout Builder",
+    subtitle: "Top down venue editor for crowd simulation",
+    year: "2026",
+    category: "tooling",
+    blurb:
+      "A design tool for laying out a venue the way you would in Figma, then exporting it as input for a crowd simulation engine.",
+    architecture: [
+      "**Next.js** and **React 19** with a **Zustand** store as the single source of truth for the canvas.",
+      "**Twenty one placeable element types** across stages, zones, gates and facilities.",
+      "Because state lives in one store, undo history and export can never disagree with what is on screen.",
+      "Dual export: **JSON** for the simulator, **SVG** for a plan drawing.",
+    ],
+    highlights: [
+      "Built to feed crowd simulation, so geometry has to be accurate rather than just look right.",
+      "Layers for visibility and locking are modelled in the store.",
+      "Currently in build.",
+    ],
+    availability: {
+      state: "building",
+      note: "Still being built. No public deployment yet.",
+    },
+    metrics: [
+      { value: "21", label: "element types" },
+      { value: "2", label: "export targets" },
+    ],
+    stack: ["Next.js", "React 19", "Zustand", "Canvas", "SVG", "TypeScript"],
+  },
+  {
+    id: "ccs-merch",
+    name: "CCS Merch Store",
+    subtitle: "Storefront and fulfilment for the society",
+    year: "2025",
+    category: "platform",
+    org: "Creative Computing Society",
+    blurb:
+      "A catalogue and cart over a REST backend, with QR based pickup at the other end so fulfilment is not a spreadsheet.",
+    architecture: [
+      "**React** and **Vite** front end over **Django REST** on **PostgreSQL**.",
+      "**Four separate apps**: products, orders, discounts and the operations dashboard.",
+      "**Cashfree** integration with **server side order creation**, so the client can never set its own price.",
+      "A **polling rescue path** picks up payments whose webhook never lands, instead of leaving them stuck.",
+    ],
+    highlights: [
+      "QR based pickup flow for physical fulfilment.",
+      "Coupon and discount engine kept separate from the catalogue.",
+      "Order state survives a failed callback.",
+    ],
+    availability: {
+      state: "seasonal",
+      note: "Opens for merch drops and fest season, closed the rest of the year.",
+    },
+    metrics: [
+      { value: "4", label: "service domains" },
+      { value: "QR", label: "pickup flow" },
+    ],
+    stack: ["React", "Vite", "Django REST", "PostgreSQL", "Cashfree"],
+  },
+  {
+    id: "saturnalia-qr",
+    name: "Saturnalia Band QR",
+    subtitle: "Wristband pass generation and redemption",
+    year: "2025",
+    category: "tooling",
+    org: "Saturnalia · three editions",
+    blurb:
+      "Six hundred festival wristband passes, minted, tiered and tracked, each one a QR code that knows how many times it has been used.",
+    architecture: [
+      "**Python** with **Pillow** and **qrcode**, minting random alphanumeric passes across two tiers.",
+      "Rendered at **high error correction** so the festival logo can be composited into the centre without breaking the scan.",
+      "Every code registered in **JSON** with its tier, a redemption counter and per day scan flags.",
+      "Exclusive tier carries rotated labelling so it is distinguishable at the gate by eye as well as by scan.",
+    ],
+    highlights: [
+      "**600 passes minted**: 120 multi day, 480 single use.",
+      "Redemption state tracked per day, so a multi day band cannot be reused within a day.",
+      "Access control that works when the network at the gate does not.",
+    ],
+    availability: {
+      state: "seasonal",
+      note: "Passes are minted and scanned for the fest window, then the system stands down.",
+    },
+    metrics: [
+      { value: "600", label: "passes minted" },
+      { value: "2", label: "access tiers" },
+    ],
+    stack: ["Python", "Pillow", "qrcode", "JSON"],
+  },
+  {
+    id: "ccs-pms",
+    name: "CCS Project Management",
+    subtitle: "Where the society's work was tracked",
+    year: "2023",
+    category: "tooling",
+    org: "Creative Computing Society",
+    blurb:
+      "A project management platform built around GitHub, so contribution counted for something visible instead of living in a chat thread.",
+    architecture: [
+      "**PHP** and **MySQL**, with real time chat over **Ratchet WebSockets**.",
+      "**GitHub linked registration**, so contribution data comes from commits rather than self reporting.",
+      "**Chart.js** panels rendering commit activity per project.",
+      "Members apply to join a project rather than being assigned to one.",
+    ],
+    highlights: [
+      "Member directory, project list, per user dashboard and leaderboard in one place.",
+      "Assigned tasks and contributions visible to the whole society.",
+      "Retired once the society moved on, having run a full cycle.",
+    ],
+    availability: {
+      state: "seasonal",
+      note: "A society internal tool, run during active project cycles.",
+    },
+    metrics: [
+      { value: "GitHub", label: "linked contributions" },
+      { value: "Live", label: "commit charts" },
+    ],
+    stack: ["PHP", "MySQL", "Ratchet WebSockets", "Chart.js"],
+  },
+  {
+    id: "thapar-food-festival",
+    name: "Thapar Food Festival",
+    subtitle: "Site for the campus food festival",
+    year: "2023",
+    category: "society",
+    org: "Thapar Food Festival · core member",
+    availability: {
+      state: "seasonal",
+      note: "The fest site is only stood up around the event. thaparfoodfestival.in is not resolving at the moment.",
+    },
+    blurb:
+      "The site behind Thapar's food festival, built and run by the organising team I was a core member of.",
+    highlights: [
+      "Contributed as a **core member** of the organising team for the 2023 edition.",
+      "Public facing site for the festival, at thaparfoodfestival.in.",
+      "Source lives in a private organisation repository.",
+    ],
+    metrics: [
+      { value: "2023", label: "edition" },
+      { value: "Core", label: "organising team" },
+    ],
+    stack: ["Web"],
+    repo: "https://github.com/ThaparFoodFestival/TFF23",
   },
   {
     id: "sih-portal",
-    index: "07",
     name: "SIH Portal",
-    subtitle: "Hackathon registration & team formation",
+    subtitle: "Hackathon registration and team formation",
     year: "2023",
-    role: "Solo build · Faculty-issued",
+    category: "society",
+    org: "Faculty issued",
     blurb:
-      "Registration and team formation for the intra-college Smart India Hackathon qualifier, built at faculty request.",
-    detail:
-      "Team creation, invitations, problem-statement selection and admin review flows — the plumbing that turns a few hundred individual sign-ups into validated teams.",
+      "Registration and team formation for the intra college Smart India Hackathon qualifier, built at faculty request.",
+    architecture: [
+      "**React**, **Node.js** and **MongoDB**, deployed through **GitHub Actions**.",
+      "Team creation, invitation and acceptance modelled as state rather than a form, so half formed teams cannot slip through.",
+      "Problem statement selection tied to team state, with an admin review queue on top.",
+    ],
+    highlights: [
+      "Turns a few hundred individual sign ups into validated teams.",
+      "Faculty issued for the intra college qualifier.",
+    ],
+    availability: {
+      state: "live",
+      note: "Still reachable, having run the intra-college qualifier.",
+    },
     metrics: [{ value: "Faculty", label: "issued" }],
     stack: ["React", "Node.js", "MongoDB", "GitHub Actions"],
     image: "/projects/sihportal.png",
     href: "https://sih.ccstiet.com/",
     hrefLabel: "sih.ccstiet.com",
-    featured: false,
+    repo: "https://github.com/ParianshMahajan/SIH-Portal",
   },
   {
     id: "yearlong",
-    index: "08",
     name: "Yearlong",
     subtitle: "Society recruitment pipeline",
     year: "2023",
-    role: "Solo build",
+    category: "tooling",
+    org: "Creative Computing Society",
     blurb:
-      "The recruitment console behind the Creative Computing Society intake — applications, interview scheduling and every stage of the funnel.",
-    detail:
-      "Applications, scheduled interviews with live countdowns, reschedule requests and accept/waitlist/reject states — one dashboard for a recruitment cycle that used to live in spreadsheets.",
-    metrics: [{ value: "5 stages", label: "recruitment funnel" }],
+      "The recruitment console behind the society intake: applications, interview scheduling and every stage of the funnel in one place.",
+    architecture: [
+      "**React**, **Node.js** and **MongoDB**.",
+      "**Five stage funnel** modelled explicitly: applied, scheduled, reschedule requested, accepted, waitlisted or rejected.",
+      "Interview slots carry **live countdowns**, so the desk knows what is next without checking a sheet.",
+    ],
+    highlights: [
+      "Replaced a recruitment cycle that used to live in spreadsheets.",
+      "Reschedule requests handled in the same queue rather than over messages.",
+    ],
+    availability: {
+      state: "seasonal",
+      note: "The society's recruitment console. Live only during the intake season.",
+    },
+    metrics: [{ value: "5", label: "funnel stages" }],
     stack: ["React", "Node.js", "MongoDB"],
     image: "/projects/yearlong.png",
-    featured: false,
   },
 ];
 
-export const featuredProjects = projects.filter((p) => p.featured);
-export const indexProjects = projects;
+export const featuredProjects = projects
+  .filter((p) => p.featured)
+  .sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99));
+
+export const archiveProjects = projects;
+
+/* ────────────────────────────────────────────────────────────
+   Stack
+   ──────────────────────────────────────────────────────────── */
 
 export type StackGroup = { id: string; label: string; items: { name: string; icon?: string }[] };
 
@@ -328,7 +1027,7 @@ export const stackGroups: StackGroup[] = [
     id: "languages",
     label: "Languages",
     items: [
-      { name: "Java" },
+      { name: "Java", icon: "/icons/java.svg" },
       { name: "Go", icon: "/icons/golang.svg" },
       { name: "TypeScript", icon: "/icons/ts.svg" },
       { name: "JavaScript", icon: "/icons/js.svg" },
@@ -339,17 +1038,32 @@ export const stackGroups: StackGroup[] = [
   },
   {
     id: "frameworks",
-    label: "Frameworks & Libraries",
+    label: "Frameworks",
     items: [
       { name: "Next.js", icon: "/icons/nextjs.svg" },
       { name: "React", icon: "/icons/react.svg" },
       { name: "Node.js", icon: "/icons/nodejs.svg" },
       { name: "Express", icon: "/icons/expressjs.svg" },
       { name: "Spring Boot", icon: "/icons/springboot.svg" },
-      { name: "Django" },
+      { name: "Django", icon: "/icons/django.svg" },
       { name: "Three.js", icon: "/icons/threejs.svg" },
       { name: "Tailwind", icon: "/icons/tailwind.svg" },
       { name: "Material UI", icon: "/icons/mui.svg" },
+      { name: "HTML", icon: "/icons/html.svg" },
+      { name: "CSS", icon: "/icons/css.svg" },
+    ],
+  },
+  {
+    id: "ai",
+    label: "AI / GenAI",
+    items: [
+      { name: "LLM APIs", icon: "/icons/openai.svg" },
+      { name: "Whisper", icon: "/icons/openai.svg" },
+      { name: "Speech Processing" },
+      { name: "Vector Embeddings" },
+      { name: "LangChain", icon: "/icons/langchain.svg" },
+      { name: "RAG" },
+      { name: "ML Constructs", icon: "/icons/tensorflow.svg" },
     ],
   },
   {
@@ -358,16 +1072,16 @@ export const stackGroups: StackGroup[] = [
     items: [
       { name: "PostgreSQL", icon: "/icons/postgresql.svg" },
       { name: "MongoDB", icon: "/icons/mongodb.svg" },
-      { name: "DynamoDB" },
+      { name: "DynamoDB", icon: "/icons/dynamodb.svg" },
       { name: "Redis", icon: "/icons/redis.svg" },
       { name: "Kafka", icon: "/icons/kafka.svg" },
-      { name: "SQLite" },
-      { name: "Firebase" },
+      { name: "SQLite", icon: "/icons/sqlite.svg" },
+      { name: "Firebase", icon: "/icons/firebase.svg" },
     ],
   },
   {
     id: "infra",
-    label: "Infrastructure & Tooling",
+    label: "Infrastructure",
     items: [
       { name: "AWS", icon: "/icons/aws.svg" },
       { name: "Docker", icon: "/icons/docker.svg" },
@@ -379,6 +1093,7 @@ export const stackGroups: StackGroup[] = [
       { name: "Git", icon: "/icons/git.svg" },
       { name: "GCP", icon: "/icons/gcp.svg" },
       { name: "Azure", icon: "/icons/azure.svg" },
+      { name: "DigitalOcean", icon: "/icons/digitalocean.svg" },
     ],
   },
   {
@@ -397,16 +1112,21 @@ export const stackGroups: StackGroup[] = [
   },
 ];
 
+/* ────────────────────────────────────────────────────────────
+   Impact
+   ──────────────────────────────────────────────────────────── */
+
 export const counters = [
   { value: 750, suffix: "+", label: "LeetCode problems solved", note: "1700+ contest rating" },
-  { value: 10, suffix: "K+", label: "Live users on shipped platforms", note: "HOSMAS, in production" },
-  { value: 15, suffix: "+", label: "Web platforms deployed", note: "AWS · Nginx · Docker" },
-  { value: 3500, suffix: "+", label: "Students mentored", note: "28 colleges, HackTU 6.0" },
+  { value: 20, suffix: "K+", label: "Live users on shipped platforms", note: "In production today" },
+  { value: 25, suffix: "", label: "Projects shipped", note: "Platform, infra, AI, events" },
+  { value: 6000, suffix: "+", label: "Students mentored", note: "Workshops, contests, hackathons" },
 ] as const;
 
 export type Achievement = {
   rank: string;
   title: string;
+  headline: string;
   detail: string;
   meta: string;
   year: string;
@@ -416,32 +1136,62 @@ export const achievements: Achievement[] = [
   {
     rank: "01",
     title: "Smart India Hackathon 2024",
-    detail: "First place at the national level on problem statement PS1618 — India's largest innovation competition.",
-    meta: "1st Place · National",
+    headline: "1st Place, National",
+    detail:
+      "Outperformed thousands at India's premier national innovation competition on problem statement PS1618, delivering an impactful real world solution.",
+    meta: "PS1618",
     year: "2024",
   },
   {
     rank: "02",
-    title: "Merit Scholarship — Thapar Institute",
-    detail: "INR 7+ lakh awarded for sustained academic performance across the degree.",
-    meta: "INR 7+ Lakh",
-    year: "2022–26",
+    title: "Merit Scholarship, Thapar Institute",
+    headline: "INR 7+ Lakh",
+    detail:
+      "Awarded for consistent academic excellence, maintaining a CGPA of 9.18 and placing among the top of the batch.",
+    meta: "CGPA 9.18",
+    year: "2022 to 26",
   },
   {
     rank: "03",
     title: "CodeChef Starters 155",
-    detail: "Global rank 72 among 30,000+ participants worldwide.",
-    meta: "Global Rank 72",
+    headline: "Global Rank 72",
+    detail:
+      "Ranked 72nd worldwide among 30,000+ participants, showing strong algorithmic and problem solving ability at an international level.",
+    meta: "30,000+ competing",
     year: "2024",
   },
   {
     rank: "04",
     title: "LeetCode",
-    detail: "750+ problems solved with a 1700+ contest rating — ranked in the top 12.5% globally.",
+    headline: "750+ Problems Solved",
+    detail:
+      "Contest rating of 1700+, ranked in the top 12.5% globally, demonstrating consistent dedication to mastering data structures and algorithms.",
     meta: "Top 12.5%",
     year: "Ongoing",
   },
+  {
+    rank: "05",
+    title: "Hackathons and Mentorship",
+    headline: "4+ Events Led",
+    detail:
+      "Organised and judged coding events across the campus, mentoring 6,000+ students and building a technical community that outlasted each event.",
+    meta: "6,000+ mentored",
+    year: "2022 to 25",
+  },
+  {
+    rank: "06",
+    title: "Cloud Native Platforms in Production",
+    headline: "20,000+ Live Users",
+    detail:
+      "Architected and deployed production grade applications used by 20,000+ live users, including official faculty assigned platforms still running today.",
+    meta: "Still in production",
+    year: "2023 to 26",
+  },
 ];
+
+/* ────────────────────────────────────────────────────────────
+   Community
+   ──────────────────────────────────────────────────────────── */
 
 export type CommunityEntry = {
   title: string;
@@ -456,9 +1206,9 @@ export const community: CommunityEntry[] = [
   {
     title: "Joint Secretary",
     org: "Creative Computing Society",
-    period: "2024 — 2025",
+    period: "2024 to 2025",
     points: [
-      "Directed a 130-member technical society serving a 5,000+ community.",
+      "Directed a 130 member technical society serving a 5,000+ community.",
       "Mentored 1,000+ students through DSA workshops, contests and hackathons.",
       "Deployed and maintained 15+ web platforms on AWS with Nginx and Docker.",
     ],
@@ -466,24 +1216,36 @@ export const community: CommunityEntry[] = [
     href: "https://www.ccstiet.com/",
   },
   {
-    title: "Technical Lead — HackTU 6.0",
+    title: "Organiser, HackTU 6.0",
     org: "In collaboration with MLH",
     period: "2024",
     points: [
-      "Mentored 3,500+ participants from 28 colleges.",
-      "Ran technical infrastructure, online judging platforms and integrations.",
-      "Supported 5,000+ registrations end to end.",
+      "Ran the university's flagship hackathon end to end with Major League Hacking.",
+      "5,000+ registrations processed, 3,500+ participants from 28 colleges.",
+      "Owned technical infrastructure, online judging platforms and integrations.",
     ],
     stat: { value: "5,000+", label: "registrations handled" },
   },
   {
-    title: "Core → Executive Member",
+    title: "Events and Platforms",
     org: "Creative Computing Society",
-    period: "2022 — 2024",
+    period: "2022 to 2025",
     points: [
-      "Three years through the society, from Executive Member to Core to Joint Secretary.",
-      "Built and shipped the society's internal platforms — recruitment, events and hunts.",
+      "Shipped the society's flagship events: Raptus, Mirage and Syrinx.",
+      "Ran competitive programming contests, workshops and recruitment drives.",
+      "Built the internal platforms behind all of it, from auth to leaderboards.",
     ],
     stat: { value: "3 yrs", label: "through the ranks" },
+  },
+  {
+    title: "Internal AI Meetups",
+    org: "Amazon",
+    period: "2026",
+    points: [
+      "Presented Budbak, a context management tool for AI assistants, to internal teams.",
+      "Adopted by 8+ teammates across the org.",
+      "Took part in the internal GenAI sessions run alongside project work.",
+    ],
+    stat: { value: "8+", label: "teammates adopted" },
   },
 ];
