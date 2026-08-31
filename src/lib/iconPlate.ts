@@ -9,9 +9,12 @@
  * measured mean luminance of each rasterised SVG, not from reading the markup.
  */
 const MONOCHROME = new Set([
-  "bun", "celery", "cloudflare", "django", "dynamodb", "electron", "firebase", "flask",
-  "gemini", "github", "gmail", "godot", "graphql", "java", "keras", "langchain", "leetcode",
-  "linkedin", "mysql", "openai", "opencv", "php", "pytorch", "socketio", "sqlite",
+  "bun", "celery", "cloudflare", "concept-algorithms", "concept-cicd",
+  "concept-data-structures", "concept-distributed", "concept-embeddings",
+  "concept-load-balancing", "concept-microservices", "concept-oop", "concept-rag",
+  "concept-rest", "concept-speech", "concept-systems", "django", "dynamodb", "electron",
+  "firebase", "flask", "gemini", "github", "gmail", "godot", "graphql", "keras", "langchain",
+  "leetcode", "linkedin", "mysql", "openai", "opencv", "php", "pytorch", "socketio", "sqlite",
   "tensorflow", "threejs", "vite"
 ]);
 

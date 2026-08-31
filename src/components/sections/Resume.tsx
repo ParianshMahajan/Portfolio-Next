@@ -7,7 +7,7 @@ import { Reveal } from "@/components/primitives/Reveal";
 
 const contents = [
   "Experience at Amazon and UQ × TIET",
-  "Projects, from platform to infrastructure",
+  "Projects: Budbak, Society Permissions",
   "Achievements: SIH 2024, CodeChef, LeetCode",
   "Position of Responsibility at CCS",
   "Technical skills, full breakdown",
