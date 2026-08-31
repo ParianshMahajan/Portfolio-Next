@@ -129,7 +129,7 @@ export const experience: Experience[] = [
     bullets: [
       "Directed a 130 member technical society with a 5,000+ community, mentoring 1,000+ students via DSA workshops, contests and hackathons.",
       "Deployed 15+ web platforms on AWS using Nginx and Docker.",
-      "Organised HackTU 6.0 in collaboration with MLH for 3,500+ participants from 28 colleges, running technical infrastructure, online judging and integrations that supported 5,000+ registrations.",
+      "Organised HackTU 6.0, North India's biggest hackathon, in collaboration with MLH for 3,500+ participants from 28 colleges, running technical infrastructure, online judging and integrations that supported 5,000+ registrations.",
     ],
     stack: ["AWS", "Nginx", "Docker", "Next.js", "Node.js"],
   },
@@ -366,9 +366,10 @@ export const projects: Project[] = [
       "Adapter layer so the same buckets serve **3+ different assistants**.",
     ],
     highlights: [
-      "Solved context window bloat across **100+ chats**.",
+      "Taken on independently: the problem was identified, scoped and solved end to end without it being assigned.",
+      "Solved context window bloat across **100+ chats**, cutting the re-pasting out of daily assistant work.",
       "Adopted by **8+ teammates** and presented at internal AI meetups.",
-      "Built as an internal tool while at Amazon, so there is no public build.",
+      "Built from scratch as an internal tool while at Amazon, so there is no public build.",
     ],
     availability: {
       state: "internal",
@@ -380,6 +381,7 @@ export const projects: Project[] = [
       { value: "8+", label: "teammates adopted" },
     ],
     stack: ["Electron", "TypeScript", "SQLite", "LLM APIs"],
+    featured: 4,
   },
   {
     id: "society-permissions",
@@ -461,7 +463,7 @@ export const projects: Project[] = [
     subtitle: "The full stack behind a 50-year-old festival",
     year: "2025",
     category: "platform",
-    org: "Saturnalia, Thapar's techno-cultural fest · three editions",
+    org: "Saturnalia, Thapar's techno-cultural fest · core to executive board",
     availability: {
       state: "seasonal",
       note: "Saturnalia is Thapar's techno-cultural fest. The stack is stood up for the fest window each year and stands down after it.",
@@ -480,7 +482,7 @@ export const projects: Project[] = [
       "**Admin console**: twenty routes covering events, registrations, transactions, coupons, merch, accommodation and bulk comms, with map based venue placement and CSV export behind a field picker.",
       "**Mail worker**: polls the outbox every few seconds, retries on **capped exponential backoff**, ships structured **pino** logs as its own Docker service.",
       "**Access control**: 600 wristband passes minted in **Python** across two tiers, rendered at high error correction so the festival logo can sit in the centre, each code tracking its tier, redemption count and per day scan state.",
-      "Built and run across **three editions**, as Executive Member and then on the core committee.",
+      "Built and run across **three editions**, up through the organising structure: **core in 2023**, **executive committee in 2024**, **executive board in 2025**.",
     ],
     metrics: [
       { value: "4 in 1", label: "settled per payment" },
@@ -753,7 +755,6 @@ export const projects: Project[] = [
       { value: "4", label: "delivery phases" },
     ],
     stack: ["Retrieval", "pgvector", "BM25", "Reranking", "Multimodal", "Provenance", "Multi-tenancy"],
-    featured: 4,
     image: "/projects/retrieval-engine.png",
   },
   {
@@ -1131,10 +1132,10 @@ export const achievements: Achievement[] = [
   {
     rank: "05",
     title: "Hackathons and Mentorship",
-    headline: "4+ Events Led",
+    headline: "5+ Hackathons Led",
     detail:
-      "Organised and judged coding events across the campus, mentoring 6,000+ students and building a technical community that outlasted each event.",
-    meta: "6,000+ mentored",
+      "Led 5+ hackathons and 10+ technical events drawing participants from colleges across North India, mentoring 6,000+ students and building a community that outlasted each event.",
+    meta: "10+ events run",
     year: "2022 to 25",
   },
   {
@@ -1179,7 +1180,7 @@ export const community: CommunityEntry[] = [
     org: "In collaboration with MLH",
     period: "2024",
     points: [
-      "Ran the university's flagship hackathon end to end with Major League Hacking.",
+      "Ran North India's biggest hackathon end to end, sponsored by Major League Hacking.",
       "5,000+ registrations processed, 3,500+ participants from 28 colleges.",
       "Owned technical infrastructure, the online judging platform and the integrations between them, all on AWS behind Nginx with Docker.",
     ],
@@ -1196,6 +1197,17 @@ export const community: CommunityEntry[] = [
       "Built the internal platforms behind all of it, from auth to leaderboards.",
     ],
     stat: { value: "3 yrs", label: "through the ranks" },
+  },
+  {
+    title: "Core to Executive Board",
+    org: "Saturnalia, Thapar's techno-cultural festival",
+    period: "2023 to 2025",
+    points: [
+      "Three editions of the university's annual techno-cultural festival, up through every tier of the organising structure.",
+      "Core member in 2023, executive committee in 2024, executive board in 2025.",
+      "Owned the platform behind registrations, payments, accommodation and merch alongside the organising role.",
+    ],
+    stat: { value: "3", label: "editions, core to board" },
   },
   {
     title: "Internal AI Meetups",
