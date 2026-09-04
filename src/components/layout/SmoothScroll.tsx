@@ -29,7 +29,16 @@ export function SmoothScroll() {
       touchMultiplier: 1.6,
       // Anything marked data-lenis-prevent keeps its own native scroll, which is
       // what lets the project sidebar scroll instead of moving the page.
-      prevent: (node) => node.hasAttribute?.("data-lenis-prevent") ?? false,
+      //
+      // Pinch zoom bails out for the same reason. While the page is zoomed the
+      // browser pans the visual viewport on a wheel; Lenis knows nothing about
+      // that and scrolls the document as well, so the page travels twice as far
+      // as the gesture asked for and fights the zoom. Returning true here is the
+      // one path out of the handler that does not preventDefault, so the browser
+      // gets the gesture back intact. (lenis.stop() would swallow it instead and
+      // leave the zoomed page unscrollable.)
+      prevent: (node) =>
+        (window.visualViewport?.scale ?? 1) > 1 || (node.hasAttribute?.("data-lenis-prevent") ?? false),
     });
 
     window.__lenis = lenis;
