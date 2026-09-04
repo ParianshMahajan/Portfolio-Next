@@ -87,7 +87,7 @@ export function Hero() {
             <ActionLink href="/projects" variant="solid">
               View work
             </ActionLink>
-            <ActionLink href={profile.resume} variant="outline" external>
+            <ActionLink href={profile.resume} variant="outline">
               Résumé
             </ActionLink>
           </IntroLine>

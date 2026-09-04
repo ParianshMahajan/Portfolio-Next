@@ -45,8 +45,11 @@ export function Cursor() {
     const onMove = (event: PointerEvent) => {
       x.set(event.clientX);
       y.set(event.clientY);
-      setVisible(true);
       const target = event.target as HTMLElement | null;
+      // Over a document you actually read, the OS cursor is the useful one: an
+      // I-beam tells you the text is selectable, a hand that a link is live.
+      // The dot stands down there rather than competing with it.
+      setVisible(!target?.closest('[data-cursor="native"]'));
       setHovering(Boolean(target?.closest('[data-cursor="hover"], a, button, input')));
     };
 

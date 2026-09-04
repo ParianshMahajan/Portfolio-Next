@@ -84,9 +84,11 @@
     touch-action: none;
   }
 
-  /* Hide the OS cursor only when our custom one is live (fine pointers) */
+  /* Hide the OS cursor only when our custom one is live (fine pointers). A
+     region marked data-cursor="native" opts back out: over a document you sit
+     and read, the I-beam and the pointer are the cursors that carry meaning. */
   html[data-cursor="custom"],
-  html[data-cursor="custom"] * {
+  html[data-cursor="custom"] *:not([data-cursor="native"], [data-cursor="native"] *) {
     cursor: none !important;
   }
 }
@@ -236,6 +238,55 @@
 }
 .u-marquee:hover .u-marquee-track[data-pause="true"] {
   animation-play-state: paused;
+}
+
+/* pdf.js text layer, trimmed to the rules the layer actually needs to position
+   itself. The spans are transparent and sit over the canvas so the resume stays
+   selectable, copyable and searchable rather than being a picture of a page. */
+.pdf-text-layer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  text-align: initial;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 1;
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+.pdf-text-layer :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+.pdf-text-layer > :not(.markedContent),
+.pdf-text-layer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  --scale-x: 1;
+  --rotate: 0deg;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+.pdf-text-layer .markedContent {
+  display: contents;
+}
+[data-cursor="native"] {
+  cursor: default;
+}
+.pdf-link-layer a {
+  cursor: pointer;
+}
+
+.pdf-text-layer ::selection {
+  background: color-mix(in oklab, var(--color-signal) 35%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

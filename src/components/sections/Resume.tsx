@@ -43,16 +43,16 @@ export function Resume() {
                   Everything, condensed to a single page.
                 </h2>
                 <p className="u-pretty mt-5 max-w-lg text-[15px] leading-relaxed text-ash">
-                  The full record: experience, projects, achievements and the complete technical breakdown. Open it in
-                  a tab or take the file with you.
+                  The full record: experience, projects, achievements and the complete technical breakdown. Read it
+                  right here or take the file with you.
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <ActionLink href={profile.resume} external variant="solid">
-                    View résumé
+                  <ActionLink href={profile.resume} variant="solid">
+                    Read it here
                   </ActionLink>
                   <a
-                    href={profile.resume}
+                    href={profile.resumeFile}
                     download
                     data-cursor="hover"
                     className="inline-flex items-center gap-2 rounded-full border border-edge px-6 py-3.5 text-sm text-bone transition-colors duration-500 hover:border-signal hover:text-signal"

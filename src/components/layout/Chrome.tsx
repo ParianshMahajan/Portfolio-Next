@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -108,16 +109,15 @@ export function Chrome() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <a
+            <Link
               href={profile.resume}
-              target="_blank"
-              rel="noreferrer noopener"
+              onClick={() => setMenuOpen(false)}
               data-cursor="hover"
               className="hidden shrink-0 items-center gap-1.5 rounded-full border border-edge px-4 py-2 text-[13px] whitespace-nowrap text-bone transition-colors duration-300 hover:border-signal hover:text-signal sm:inline-flex"
             >
               Résumé
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-            </a>
+            </Link>
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}

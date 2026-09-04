@@ -12,7 +12,10 @@ export const profile = {
   location: "Bangalore, Karnataka, India",
   email: "parianshm@gmail.com",
   phone: "+91 7876768113",
-  resume: "/Pariansh-Mahajan-Resume.pdf",
+  // The résumé is served two ways: a viewer page for reading in place,
+  // and the raw file for downloads and direct links.
+  resume: "/resume",
+  resumeFile: "/Pariansh-Mahajan-Resume.pdf",
   portrait: "/img/portrait.png",
   portraitAlt: "/img/portrait-alt.png",
   statement:
